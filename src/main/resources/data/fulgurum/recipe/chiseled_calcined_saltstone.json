@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": "fulgurum:calcined_saltstone_slab"
+  },
+  "result": {
+    "id": "fulgurum:chiseled_calcined_saltstone",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "reaction": "fundamentum:freeze",
+  "name": "item.fulgurum.reaction.freeze",
+  "primary_color": "#7FD4FF",
+  "secondary_color": "#E8F8FF",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/ice",
+    "#fundamentum:element/water"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.2
+  },
+  "salt": {
+    "effect": "minecraft:slow_falling",
+    "duration": 300,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:fruits",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 0
+  },
+  "prism": {
+    "damage_multiplier": 1.2
+  }
+}

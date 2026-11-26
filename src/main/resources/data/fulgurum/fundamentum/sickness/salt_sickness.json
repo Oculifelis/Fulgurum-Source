@@ -1,0 +1,8 @@
+{
+  "items": [
+    "fulgurum:reaction_salt"
+  ],
+  "effect": "fulgurum:salt_sickness",
+  "duration": 600,
+  "trigger": "finish"
+}

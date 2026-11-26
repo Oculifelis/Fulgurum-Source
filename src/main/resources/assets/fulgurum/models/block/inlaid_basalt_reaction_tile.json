@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "fulgurum:block/inlaid_basalt_reaction_tile",
+    "base": "fulgurum:block/inlaid_basalt_reaction_tile",
+    "inlay": "fulgurum:block/inlaid_basalt_reaction_tile_inlay",
+    "glint": "fulgurum:block/inlaid_basalt_reaction_tile_glint"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#base",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#base",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#base",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#base",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#base",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "texture": "#inlay",
+          "cullface": "down",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#inlay",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#inlay",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#inlay",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#inlay",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#inlay",
+          "cullface": "east",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "texture": "#glint",
+          "cullface": "down",
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#glint",
+          "cullface": "up",
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#glint",
+          "cullface": "north",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#glint",
+          "cullface": "south",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#glint",
+          "cullface": "west",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#glint",
+          "cullface": "east",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

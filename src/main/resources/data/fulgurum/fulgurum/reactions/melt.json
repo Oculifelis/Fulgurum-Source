@@ -1,0 +1,27 @@
+{
+  "reaction": "fundamentum:melt",
+  "name": "item.fulgurum.reaction.melt",
+  "primary_color": "#FF9640",
+  "secondary_color": "#FFF0B3",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/fire",
+    "#fundamentum:element/ice"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.15
+  },
+  "salt": {
+    "effect": "minecraft:fire_resistance",
+    "duration": 300,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:proteins",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 0
+  },
+  "prism": {
+    "damage_multiplier": 1.15
+  }
+}

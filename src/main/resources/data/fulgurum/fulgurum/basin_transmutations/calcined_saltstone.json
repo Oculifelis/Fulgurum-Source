@@ -1,0 +1,9 @@
+{
+  "reaction": "fundamentum:vaporize",
+  "input": [
+    "minecraft:calcite",
+    "minecraft:tuff"
+  ],
+  "output": "fulgurum:calcined_saltstone",
+  "count": 4
+}

@@ -1,0 +1,6 @@
+{
+  "moon": "*",
+  "shard_yield_multiplier": 1.5,
+  "capture_chance_bonus": 0.1,
+  "crucible_bonus_shard": true
+}

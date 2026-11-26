@@ -1,0 +1,10 @@
+{
+  "reaction": "fundamentum:melt",
+  "input": [
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:cobbled_deepslate"
+  ],
+  "output": "fulgurum:vitrified_basalt",
+  "count": 4
+}

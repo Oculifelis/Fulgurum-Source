@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "C C",
+    "BBB"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:cobbled_deepslate"
+  },
+  "result": {
+    "id": "fulgurum:reaction_basin",
+    "count": 1
+  }
+}

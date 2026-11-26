@@ -1,0 +1,8 @@
+{
+  "items": [
+    "minecraft:gunpowder",
+    "minecraft:tnt"
+  ],
+  "element": "#minecraft:is_explosion",
+  "charges": 2
+}

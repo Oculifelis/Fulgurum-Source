@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " F ",
+    "FTF",
+    " F "
+  ],
+  "key": {
+    "F": "fulgurum:fulgurite_block",
+    "T": "minecraft:torch"
+  },
+  "result": {
+    "id": "fulgurum:fulgurite_lantern",
+    "count": 2
+  }
+}

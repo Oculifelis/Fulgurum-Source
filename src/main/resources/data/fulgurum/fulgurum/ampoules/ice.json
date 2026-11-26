@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:ice",
+  "name": "item.fulgurum.ampoule.ice",
+  "element": "#fundamentum:element/ice",
+  "damage_type": "fundamentum:ice",
+  "color": "#8CE6FF",
+  "splash_radius": 2.5,
+  "splash_damage": 1.5,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:snowball"
+}

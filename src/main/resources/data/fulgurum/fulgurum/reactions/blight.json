@@ -1,0 +1,32 @@
+{
+  "reaction": "fundamentum:blight",
+  "name": "item.fulgurum.reaction.blight",
+  "primary_color": "#5B3A7A",
+  "secondary_color": "#9E6FD1",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/shadow",
+    "#fundamentum:element/arcane"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.2,
+    "target_creatures": [
+      "illager",
+      "undead"
+    ]
+  },
+  "salt": {
+    "effect": "minecraft:strength",
+    "duration": 220,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:vegetables",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.15,
+    "bonus_creature_type": "illager"
+  }
+}

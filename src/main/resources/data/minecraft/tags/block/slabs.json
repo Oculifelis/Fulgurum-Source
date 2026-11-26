@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "fulgurum:vitrified_basalt_slab",
+    "fulgurum:polished_vitrified_basalt_slab",
+    "fulgurum:vitrified_basalt_brick_slab",
+    "fulgurum:calcined_saltstone_slab",
+    "fulgurum:polished_calcined_saltstone_slab",
+    "fulgurum:calcined_saltstone_brick_slab",
+    "fulgurum:fulgurite_brick_slab"
+  ]
+}

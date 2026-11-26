@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:soul_fire",
+  "name": "item.fulgurum.ampoule.soul_fire",
+  "element": "#fundamentum:element/soul_fire",
+  "damage_type": "fundamentum:soul_fire",
+  "color": "#3EE0E0",
+  "splash_radius": 2.5,
+  "splash_damage": 2.0,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:soul_sand"
+}

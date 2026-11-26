@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "fulgurum:block/fulgurite_lantern"
+    },
+    "hanging=true": {
+      "model": "fulgurum:block/fulgurite_lantern_hanging"
+    }
+  }
+}

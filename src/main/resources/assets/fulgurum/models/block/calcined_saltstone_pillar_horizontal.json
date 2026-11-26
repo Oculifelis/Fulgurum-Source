@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "fulgurum:block/calcined_saltstone_pillar_top",
+    "side": "fulgurum:block/calcined_saltstone_pillar"
+  }
+}

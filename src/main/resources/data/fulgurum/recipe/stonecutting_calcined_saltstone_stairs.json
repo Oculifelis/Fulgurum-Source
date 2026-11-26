@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:calcined_saltstone",
+  "result": {
+    "id": "fulgurum:calcined_saltstone_stairs",
+    "count": 1
+  }
+}

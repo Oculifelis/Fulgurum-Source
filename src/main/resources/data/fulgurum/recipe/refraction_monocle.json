@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "GAG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "A": "fulgurum:assaying_glass"
+  },
+  "result": {
+    "id": "fulgurum:refraction_monocle",
+    "count": 1
+  }
+}

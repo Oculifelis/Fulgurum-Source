@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CS",
+    "SC"
+  ],
+  "key": {
+    "C": "minecraft:calcite",
+    "S": "fulgurum:reaction_salt"
+  },
+  "result": {
+    "id": "fulgurum:calcined_saltstone",
+    "count": 4
+  }
+}

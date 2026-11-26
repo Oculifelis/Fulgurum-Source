@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:crystal_lattice",
+  "result": {
+    "id": "fulgurum:honeycomb_crystal_lattice",
+    "count": 1
+  }
+}

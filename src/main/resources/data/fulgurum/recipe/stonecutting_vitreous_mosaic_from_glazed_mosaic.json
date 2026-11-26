@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:glazed_mosaic",
+  "result": {
+    "id": "fulgurum:vitreous_mosaic",
+    "count": 1
+  }
+}

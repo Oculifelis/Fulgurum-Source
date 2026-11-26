@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": "fulgurum:vitrified_basalt_slab"
+  },
+  "result": {
+    "id": "fulgurum:chiseled_vitrified_basalt",
+    "count": 1
+  }
+}

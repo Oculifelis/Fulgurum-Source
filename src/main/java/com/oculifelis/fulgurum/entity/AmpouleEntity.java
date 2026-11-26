@@ -1,0 +1,137 @@
+package com.oculifelis.fulgurum.entity;
+
+import com.fundamentum.damage.SharedDamage;
+import com.fundamentum.api.SoulFire;
+import com.fundamentum.port.FId;
+import com.fundamentum.thrown.ThrownWeapon;
+import com.fundamentum.unlock.Unlocks;
+import com.oculifelis.fulgurum.Fulgurum;
+import com.oculifelis.fulgurum.data.AmpouleEntry;
+import com.oculifelis.fulgurum.data.FulgurumTables;
+import com.oculifelis.fulgurum.registry.FulgurumComponents;
+import com.oculifelis.fulgurum.registry.FulgurumItems;
+import com.oculifelis.fulgurum.world.ReactionBasinBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * A thrown Elemental Ampoule or Reaction Phial. Both break on the first hit (entity or block, see Fundamentum's
+ * {@link ThrownWeapon#breakApart}); the splash happens in {@link #onBreak}. An ampoule's element and numbers come from the
+ * ampoules table by the stack's {@code element_id}; a phial reads its {@code reaction_id}.
+ */
+public class AmpouleEntity extends ThrownWeapon {
+    private static final double PHIAL_RADIUS = 2.0;
+    private static final float PHIAL_DAMAGE = 2.0F;
+    private static final Identifier SOUL_REND = Identifier.fromNamespaceAndPath("fundamentum", "soul_rend");
+
+    private boolean splashed;
+
+    public AmpouleEntity(EntityType<? extends AmpouleEntity> type, Level level) {
+        super(type, level);
+    }
+
+    @Override
+    protected Item getDefaultItem() {
+        return FulgurumItems.ELEMENTAL_AMPOULE.get();
+    }
+
+    @Override
+    protected void onBreak(ServerLevel level) {
+        super.onBreak(level);
+        if (this.splashed) return;
+        this.splashed = true;
+        ItemStack stack = getItem();
+        if (stack.is(FulgurumItems.REACTION_PHIAL.get())) {
+            splashPhial(level, stack.get(FulgurumComponents.REACTION_ID.get()));
+        } else {
+            AmpouleEntry entry = FulgurumTables.ampoule(stack.get(FulgurumComponents.ELEMENT_ID.get()));
+            if (entry != null) splashAmpoule(level, entry);
+        }
+    }
+
+    private void splashAmpoule(ServerLevel level, AmpouleEntry entry) {
+        ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE, entry.damageType());
+        DamageSource source = SharedDamage.source(level, type, this, getOwner());
+        for (LivingEntity target : targets(level, entry.splashRadius())) {
+            target.hurtServer(level, source, entry.splashDamage());
+        }
+        level.sendParticles(ParticleTypes.SPLASH, getX(), getY(), getZ(), 24, entry.splashRadius() * 0.3, 0.2, entry.splashRadius() * 0.3, 0.1);
+        level.playSound(null, blockPosition(), SoundEvents.SPLASH_POTION_BREAK, SoundSource.NEUTRAL, 0.8F, 1.1F);
+        primeBasin(level, entry.element());
+    }
+
+    private void splashPhial(ServerLevel level, Identifier reaction) {
+        DamageSource source = SharedDamage.source(level, SharedDamage.ARCANE, this, getOwner());
+        boolean soul = SOUL_REND.equals(reaction);
+        for (LivingEntity target : targets(level, PHIAL_RADIUS)) {
+            target.hurtServer(level, source, PHIAL_DAMAGE);
+            if (soul) {
+                SoulFire.ignite(target, 100);
+            } else {
+                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
+            }
+        }
+        level.sendParticles(soul ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.ENCHANTED_HIT,
+            getX(), getY(), getZ(), 20, 0.6, 0.3, 0.6, 0.05);
+        level.playSound(null, blockPosition(), SoundEvents.SPLASH_POTION_BREAK, SoundSource.NEUTRAL, 0.8F, 0.9F);
+    }
+
+    private java.util.List<LivingEntity> targets(ServerLevel level, double radius) {
+        AABB box = getBoundingBox().inflate(radius);
+        double r2 = radius * radius;
+        Entity owner = getOwner();
+        return level.getEntitiesOfClass(LivingEntity.class, box,
+            e -> e.isAlive() && e != owner && e.distanceToSqr(this) <= r2);
+    }
+
+    /** Primes or sets off the nearest Reaction Basin within about a block, the same as dropping in an element item. */
+    private void primeBasin(ServerLevel level, String element) {
+        if (element == null || element.isBlank()) return;
+        BlockPos here = blockPosition();
+        ReactionBasinBlockEntity best = null;
+        double bestDist = 1.6 * 1.6;
+        for (BlockPos p : BlockPos.betweenClosed(here.offset(-1, -1, -1), here.offset(1, 1, 1))) {
+            if (level.getBlockEntity(p) instanceof ReactionBasinBlockEntity basin) {
+                double d = p.getCenter().distanceToSqr(position());
+                if (d <= bestDist) {
+                    bestDist = d;
+                    best = basin;
+                }
+            }
+        }
+        if (best == null) return;
+        BlockPos pos = best.getBlockPos();
+        ItemStack result = best.introduceElement(element);
+        if (result.isEmpty()) {
+            level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7F, 1.1F);
+            return;
+        }
+        ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, result);
+        drop.setDefaultPickUpDelay();
+        level.addFreshEntity(drop);
+        level.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 0.9F, 1.1F);
+        Identifier made = FulgurumItems.reactionId(result);
+        if (made != null && getOwner() instanceof ServerPlayer sp) {
+            Unlocks.grant(sp, FId.of(Fulgurum.MODID, "reaction/" + made.getPath()));
+        }
+    }
+}

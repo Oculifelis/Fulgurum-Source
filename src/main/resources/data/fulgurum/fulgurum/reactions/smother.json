@@ -1,0 +1,28 @@
+{
+  "reaction": "fundamentum:smother",
+  "name": "item.fulgurum.reaction.smother",
+  "primary_color": "#555E66",
+  "secondary_color": "#B5C0C9",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/water",
+    "#fundamentum:element/fire"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.15,
+    "extinguish_allies": true
+  },
+  "salt": {
+    "effect": "minecraft:water_breathing",
+    "duration": 360,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:vegetables",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 0
+  },
+  "prism": {
+    "damage_multiplier": 1.15
+  }
+}

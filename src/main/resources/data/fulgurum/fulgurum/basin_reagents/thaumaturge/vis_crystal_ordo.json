@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "items": [
+    "thaumaturge:crystal_ordo"
+  ],
+  "element": "#fundamentum:element/arcane",
+  "charges": 2
+}

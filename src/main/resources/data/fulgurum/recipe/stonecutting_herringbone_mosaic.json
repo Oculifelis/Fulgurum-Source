@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:vitreous_mosaic",
+  "result": {
+    "id": "fulgurum:herringbone_mosaic",
+    "count": 1
+  }
+}

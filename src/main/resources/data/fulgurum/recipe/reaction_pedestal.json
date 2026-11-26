@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    " B ",
+    "BBB"
+  ],
+  "key": {
+    "S": "fulgurum:calcined_saltstone_slab",
+    "B": "fulgurum:vitrified_basalt_bricks"
+  },
+  "result": {
+    "id": "fulgurum:reaction_pedestal",
+    "count": 1
+  }
+}

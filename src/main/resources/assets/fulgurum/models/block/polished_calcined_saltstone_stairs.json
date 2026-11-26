@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "fulgurum:block/polished_calcined_saltstone",
+    "top": "fulgurum:block/polished_calcined_saltstone",
+    "side": "fulgurum:block/polished_calcined_saltstone"
+  }
+}

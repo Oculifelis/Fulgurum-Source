@@ -1,0 +1,13 @@
+{
+  "items": [
+    "minecraft:snowball",
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:blue_ice"
+  ],
+  "element": "#fundamentum:element/ice",
+  "charges": 2,
+  "climate": {
+    "max_temperature": 0.15
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "reaction": "fundamentum:overload",
+  "input": [
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:sandstone"
+  ],
+  "output": "fulgurum:fulgurite_block",
+  "count": 2
+}

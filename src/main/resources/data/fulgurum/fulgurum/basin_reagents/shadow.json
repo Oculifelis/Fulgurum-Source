@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:wither_rose",
+    "minecraft:fermented_spider_eye",
+    "minecraft:phantom_membrane"
+  ],
+  "element": "#fundamentum:element/shadow",
+  "charges": 2
+}

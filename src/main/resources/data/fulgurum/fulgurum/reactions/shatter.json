@@ -1,0 +1,31 @@
+{
+  "reaction": "fundamentum:shatter",
+  "name": "item.fulgurum.reaction.shatter",
+  "primary_color": "#B8E6FF",
+  "secondary_color": "#FFFFFF",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/ice",
+    "#minecraft:is_explosion"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.25,
+    "target_creatures": [
+      "construct"
+    ]
+  },
+  "salt": {
+    "effect": "minecraft:jump_boost",
+    "duration": 260,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:grains",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.2,
+    "bonus_creature_type": "construct"
+  }
+}

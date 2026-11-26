@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "fulgurum:elemental_ampoule",
+    "count": 1,
+    "components": {
+      "fulgurum:element_id": "fulgurum:fire"
+    }
+  }
+}

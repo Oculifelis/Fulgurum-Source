@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:fire",
+  "name": "item.fulgurum.ampoule.fire",
+  "element": "#fundamentum:element/fire",
+  "damage_type": "fundamentum:fire",
+  "color": "#FF6B2B",
+  "splash_radius": 2.5,
+  "splash_damage": 1.5,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:blaze_powder"
+}

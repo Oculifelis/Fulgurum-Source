@@ -1,0 +1,9 @@
+{
+  "reaction": "fundamentum:melt",
+  "input": [
+    "fulgurum:inlaid_reaction_tile"
+  ],
+  "output": "fulgurum:vitreous_mosaic",
+  "count": 4,
+  "max_batch": 8
+}

@@ -1,0 +1,31 @@
+package com.oculifelis.fulgurum.world;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class ReactionAccentBlock extends BaseEntityBlock {
+    public static final MapCodec<ReactionAccentBlock> CODEC = simpleCodec(ReactionAccentBlock::new);
+
+    public ReactionAccentBlock(Properties props) {
+        super(props);
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ReactionAccentBlockEntity(pos, state);
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+}

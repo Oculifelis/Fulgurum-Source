@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "items": [
+    "thaumaturge:essentia_crystal"
+  ],
+  "element": "#fundamentum:element/ice",
+  "charges": 2,
+  "component": {
+    "type": "thaumaturge:crystal_aspect",
+    "contains": "thaumaturge:gelum",
+    "sample": {
+      "aspect": "thaumaturge:gelum",
+      "amount": 1
+    }
+  }
+}

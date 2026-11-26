@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:soul_torch"
+  ],
+  "element": "#fundamentum:element/soul_fire",
+  "charges": 2
+}

@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:arcane",
+  "name": "item.fulgurum.ampoule.arcane",
+  "element": "#fundamentum:element/arcane",
+  "damage_type": "fundamentum:arcane",
+  "color": "#B278FF",
+  "splash_radius": 2.5,
+  "splash_damage": 1.5,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:amethyst_shard"
+}

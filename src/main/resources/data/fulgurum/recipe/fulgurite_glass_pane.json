@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": "fulgurum:fulgurite_glass"
+  },
+  "result": {
+    "id": "fulgurum:fulgurite_glass_pane",
+    "count": 16
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:electric",
+  "name": "item.fulgurum.ampoule.electric",
+  "element": "#fundamentum:element/electric",
+  "damage_type": "fundamentum:electric",
+  "color": "#66F0FF",
+  "splash_radius": 2.5,
+  "splash_damage": 1.5,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:copper_ingot"
+}

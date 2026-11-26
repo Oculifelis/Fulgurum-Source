@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BF",
+    "SF"
+  ],
+  "key": {
+    "B": "fulgurum:vitrified_basalt",
+    "S": "fulgurum:calcined_saltstone",
+    "F": "fulgurum:fulgurite_block"
+  },
+  "result": {
+    "id": "fulgurum:vitreous_mosaic",
+    "count": 4
+  }
+}

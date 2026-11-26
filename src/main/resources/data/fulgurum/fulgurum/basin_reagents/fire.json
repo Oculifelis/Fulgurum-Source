@@ -1,0 +1,12 @@
+{
+  "items": [
+    "minecraft:blaze_powder",
+    "minecraft:magma_cream",
+    "minecraft:fire_charge"
+  ],
+  "element": "#fundamentum:element/fire",
+  "charges": 2,
+  "climate": {
+    "min_temperature": 1.2
+  }
+}

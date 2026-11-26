@@ -1,0 +1,53 @@
+license="LGPL-3.0-or-later"
+
+[[mods]]
+modId="fulgurum"
+version="${mod_version}"
+displayName="Fulgurum"
+logoFile="fulgurum_logo.png"
+authors="Oculifelis"
+description='''
+Fulgurum captures the physical remnants of elemental reactions as crystal shards. Catch shards near a Fulgurite Rod or Catcher Spire, precipitate them in a Reaction Basin, and apply them through Warding Cairns, seasoned food, and Curios accessories.
+'''
+
+[[dependencies.fulgurum]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.1.2.122,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fulgurum]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.1.2]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fulgurum]]
+    modId="fundamentum"
+    type="required"
+    versionRange="[2.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fulgurum]]
+    modId="curios"
+    type="required"
+    versionRange="[15.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.fulgurum]]
+    modId="jei"
+    type="optional"
+    versionRange="[29.0,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.fulgurum]]
+    modId="jade"
+    type="optional"
+    versionRange="[26.1,)"
+    ordering="NONE"
+    side="BOTH"

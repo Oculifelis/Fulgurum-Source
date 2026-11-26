@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SB"
+  ],
+  "key": {
+    "S": "fulgurum:polished_calcined_saltstone",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:inlaid_reaction_tile",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " F ",
+    "F F",
+    " F "
+  ],
+  "key": {
+    "F": "fulgurum:fulgurite_bricks"
+  },
+  "result": {
+    "id": "fulgurum:fulgurite_grate",
+    "count": 4
+  }
+}

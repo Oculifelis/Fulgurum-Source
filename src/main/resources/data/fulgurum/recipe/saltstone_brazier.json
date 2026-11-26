@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S S",
+    "SBS",
+    "CCC"
+  ],
+  "key": {
+    "S": "fulgurum:calcined_saltstone",
+    "B": "minecraft:blaze_powder",
+    "C": "fulgurum:calcined_saltstone_slab"
+  },
+  "result": {
+    "id": "fulgurum:saltstone_brazier",
+    "count": 1
+  }
+}

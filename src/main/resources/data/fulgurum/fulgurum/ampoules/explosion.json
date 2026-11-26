@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:explosion",
+  "name": "item.fulgurum.ampoule.explosion",
+  "element": "#minecraft:is_explosion",
+  "damage_type": "minecraft:explosion",
+  "color": "#D95D2B",
+  "splash_radius": 2.5,
+  "splash_damage": 2.0,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:gunpowder"
+}

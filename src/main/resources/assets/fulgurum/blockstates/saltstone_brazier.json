@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,soul=false": {
+      "model": "fulgurum:block/saltstone_brazier"
+    },
+    "lit=false,soul=true": {
+      "model": "fulgurum:block/saltstone_brazier"
+    },
+    "lit=true,soul=false": {
+      "model": "fulgurum:block/saltstone_brazier_lit"
+    },
+    "lit=true,soul=true": {
+      "model": "fulgurum:block/saltstone_brazier_soul"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:fermented_spider_eye"
+  ],
+  "result": {
+    "id": "fulgurum:elemental_ampoule",
+    "count": 1,
+    "components": {
+      "fulgurum:element_id": "fulgurum:shadow"
+    }
+  }
+}

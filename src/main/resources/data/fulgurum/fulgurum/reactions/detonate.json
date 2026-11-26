@@ -1,0 +1,27 @@
+{
+  "reaction": "fundamentum:detonate",
+  "name": "item.fulgurum.reaction.detonate",
+  "primary_color": "#D94A1E",
+  "secondary_color": "#FFAE42",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/fire",
+    "#minecraft:is_explosion"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.2
+  },
+  "salt": {
+    "effect": "minecraft:resistance",
+    "duration": 240,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:grains",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.2
+  }
+}

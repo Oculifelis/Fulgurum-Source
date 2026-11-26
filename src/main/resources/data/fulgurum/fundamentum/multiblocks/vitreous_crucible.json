@@ -1,0 +1,36 @@
+{
+  "name": "multiblock.fulgurum.vitreous_crucible",
+  "controller": "B",
+  "rotate": true,
+  "mirror": false,
+  "layers": [
+    [
+      "VGV",
+      "GCG",
+      "VGV"
+    ],
+    [
+      "P P",
+      " B ",
+      "P P"
+    ]
+  ],
+  "key": {
+    "B": {
+      "block": "fulgurum:reaction_basin"
+    },
+    "V": {
+      "block": "fulgurum:vitrified_basalt_bricks"
+    },
+    "G": {
+      "block": "fulgurum:fulgurite_grate"
+    },
+    "C": {
+      "block": "fulgurum:chiseled_vitrified_basalt"
+    },
+    "P": {
+      "block": "fulgurum:calcined_saltstone_pillar"
+    },
+    " ": "*"
+  }
+}

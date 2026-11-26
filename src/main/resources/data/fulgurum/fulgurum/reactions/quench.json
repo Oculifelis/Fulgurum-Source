@@ -1,0 +1,29 @@
+{
+  "reaction": "fundamentum:quench",
+  "name": "item.fulgurum.reaction.quench",
+  "primary_color": "#8CA8B8",
+  "secondary_color": "#DCE6EC",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/ice",
+    "#fundamentum:element/fire"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.15,
+    "extinguish_allies": true
+  },
+  "salt": {
+    "effect": "minecraft:absorption",
+    "duration": 260,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:fruits",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.1,
+    "heal_on_trigger": true
+  }
+}

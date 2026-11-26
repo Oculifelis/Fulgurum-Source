@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:vitrified_basalt",
+  "result": {
+    "id": "fulgurum:vitrified_basalt_brick_wall",
+    "count": 1
+  }
+}

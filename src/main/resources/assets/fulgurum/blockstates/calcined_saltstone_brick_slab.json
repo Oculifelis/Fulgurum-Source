@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fulgurum:block/calcined_saltstone_brick_slab"
+    },
+    "type=double": {
+      "model": "fulgurum:block/calcined_saltstone_bricks"
+    },
+    "type=top": {
+      "model": "fulgurum:block/calcined_saltstone_brick_slab_top"
+    }
+  }
+}

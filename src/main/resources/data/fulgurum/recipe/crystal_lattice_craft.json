@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FAF",
+    "FAF"
+  ],
+  "key": {
+    "F": "fulgurum:fulgurite_bricks",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "fulgurum:crystal_lattice",
+    "count": 8
+  }
+}

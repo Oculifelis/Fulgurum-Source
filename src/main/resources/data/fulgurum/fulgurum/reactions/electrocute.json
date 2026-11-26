@@ -1,0 +1,32 @@
+{
+  "reaction": "fundamentum:electrocute",
+  "name": "item.fulgurum.reaction.electrocute",
+  "primary_color": "#4CE0FF",
+  "secondary_color": "#E0FAFF",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/electric",
+    "#fundamentum:element/water"
+  ],
+  "cairn": {
+    "radius": 12,
+    "damage_multiplier": 1.2,
+    "target_creatures": [
+      "aquatic"
+    ]
+  },
+  "salt": {
+    "effect": "minecraft:haste",
+    "duration": 260,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:sugars",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.15,
+    "chain_targets": 1,
+    "chain_radius": 4.5
+  }
+}

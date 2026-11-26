@@ -1,0 +1,13 @@
+{
+  "items": [
+    "minecraft:prismarine_shard",
+    "minecraft:kelp",
+    "minecraft:wet_sponge"
+  ],
+  "element": "#fundamentum:element/water",
+  "charges": 2,
+  "climate": {
+    "min_humidity": 0.75,
+    "require_rain": true
+  }
+}

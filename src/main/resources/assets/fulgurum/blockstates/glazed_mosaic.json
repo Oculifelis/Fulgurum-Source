@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fulgurum:block/glazed_mosaic"
+      },
+      {
+        "model": "fulgurum:block/glazed_mosaic_b"
+      },
+      {
+        "model": "fulgurum:block/glazed_mosaic_c"
+      },
+      {
+        "model": "fulgurum:block/glazed_mosaic_d"
+      }
+    ]
+  }
+}

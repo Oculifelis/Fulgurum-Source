@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SC",
+    "CS"
+  ],
+  "key": {
+    "S": "minecraft:sandstone",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "fulgurum:fulgurite_block",
+    "count": 4
+  }
+}

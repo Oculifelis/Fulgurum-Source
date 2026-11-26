@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:water",
+  "name": "item.fulgurum.ampoule.water",
+  "element": "#fundamentum:element/water",
+  "damage_type": "fundamentum:water",
+  "color": "#3A8CE8",
+  "splash_radius": 2.5,
+  "splash_damage": 1.0,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:prismarine_shard"
+}

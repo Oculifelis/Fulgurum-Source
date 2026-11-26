@@ -1,0 +1,29 @@
+{
+  "reaction": "fundamentum:overload",
+  "name": "item.fulgurum.reaction.overload",
+  "primary_color": "#FF6A2B",
+  "secondary_color": "#FFE066",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/fire",
+    "#fundamentum:element/electric"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.25
+  },
+  "salt": {
+    "effect": "minecraft:speed",
+    "duration": 240,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:proteins",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.15,
+    "chain_targets": 1,
+    "chain_radius": 4.0
+  }
+}

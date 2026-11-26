@@ -1,0 +1,9 @@
+{
+  "reaction": "fundamentum:electrocute",
+  "input": [
+    "minecraft:glass",
+    "minecraft:tinted_glass"
+  ],
+  "output": "fulgurum:fulgurite_glass",
+  "count": 4
+}

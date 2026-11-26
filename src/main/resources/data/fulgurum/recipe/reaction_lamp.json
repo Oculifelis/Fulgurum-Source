@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FGF",
+    "GAG",
+    "FGF"
+  ],
+  "key": {
+    "F": "fulgurum:fulgurite_bricks",
+    "G": "fulgurum:fulgurite_glass",
+    "A": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "fulgurum:reaction_lamp",
+    "count": 2
+  }
+}

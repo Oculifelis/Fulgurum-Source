@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "fulgurum:block/polished_vitrified_basalt"
+  }
+}

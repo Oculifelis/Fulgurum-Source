@@ -1,0 +1,11 @@
+{
+  "id": "fulgurum:shadow",
+  "name": "item.fulgurum.ampoule.shadow",
+  "element": "#fundamentum:element/shadow",
+  "damage_type": "fundamentum:shadow",
+  "color": "#52356E",
+  "splash_radius": 2.5,
+  "splash_damage": 1.5,
+  "aura_duration": 160,
+  "craft_reagent": "minecraft:fermented_spider_eye"
+}

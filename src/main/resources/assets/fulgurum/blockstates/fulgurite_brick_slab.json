@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fulgurum:block/fulgurite_brick_slab"
+    },
+    "type=double": {
+      "model": "fulgurum:block/fulgurite_bricks"
+    },
+    "type=top": {
+      "model": "fulgurum:block/fulgurite_brick_slab_top"
+    }
+  }
+}

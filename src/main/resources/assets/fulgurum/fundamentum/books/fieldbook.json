@@ -1,0 +1,271 @@
+{
+  "id": "fulgurum:fieldbook",
+  "title": "Reaction Fieldbook",
+  "subtitle": "Fulgurum",
+  "style": "fundamentum:lab_notebook",
+  "icon": "fulgurum:reaction_shard",
+  "intro": "A field record of elemental reactions, shard precipitation, basin transmutation, and applied reaction rules.",
+  "categories": [
+    {
+      "id": "basics",
+      "title": "Apparatus",
+      "icon": "fulgurum:catcher_spire"
+    },
+    {
+      "id": "reactions",
+      "title": "Reactions",
+      "icon": "fulgurum:reaction_shard"
+    }
+  ],
+  "entries": [
+    {
+      "id": "fulgurum:capture",
+      "category": "basics",
+      "title": "Catching Shards",
+      "subtitle": "Spire and Rod",
+      "icon": "fulgurum:catcher_spire",
+      "order": 1,
+      "facts": [
+        "A Catcher Spire collects Reaction Shards within 12 blocks whenever an elemental reaction fires.",
+        "A held Fulgurite Rod captures shards directly into inventory when no spire is nearby.",
+        "Hoppers extract stored shards from a Catcher Spire."
+      ],
+      "flavour": "Reactions leave crystal residue when given a grounded collector."
+    },
+    {
+      "id": "fulgurum:basin",
+      "category": "basics",
+      "title": "Reaction Basin",
+      "subtitle": "Precipitation and Stone",
+      "icon": "fulgurum:reaction_basin",
+      "order": 2,
+      "facts": [
+        "Add an elemental reagent to prime the basin, then add a second reacting reagent to precipitate a shard.",
+        "Outdoor basins read local Fundamentum climate and weather as a free priming element.",
+        "Placing basalt, calcite, sand, or glass inside the basin before reacting transmutes it into decorative stone."
+      ],
+      "flavour": "Controlled reactions work without combat."
+    },
+    {
+      "id": "fulgurum:apply",
+      "category": "basics",
+      "title": "Cairns, Salt, and Prisms",
+      "subtitle": "Applying Shards",
+      "icon": "fulgurum:warding_cairn",
+      "order": 3,
+      "facts": [
+        "Socket a Reaction Shard or Tempered Core into a Warding Cairn to enforce its local rule.",
+        "Sneak and use food while holding Reaction Salt in the off hand to season the meal.",
+        "Throw a Reaction Shard through a Nether or End portal to form a Tempered Core."
+      ],
+      "flavour": "Every reaction shard can protect a room, season a meal, or tune a Curios prism."
+    },
+    {
+      "id": "fulgurum:reaction_blight",
+      "category": "reactions",
+      "title": "Blight",
+      "subtitle": "fundamentum:blight",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/blight",
+      "order": 1,
+      "facts": [
+        "Basin elements: #fundamentum:element/shadow, #fundamentum:element/arcane",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:strength (preferred group fundamentum:vegetables)"
+      ],
+      "flavour": "Crystallized remnant of the blight reaction."
+    },
+    {
+      "id": "fulgurum:reaction_detonate",
+      "category": "reactions",
+      "title": "Detonate",
+      "subtitle": "fundamentum:detonate",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/detonate",
+      "order": 2,
+      "facts": [
+        "Basin elements: #fundamentum:element/fire, #minecraft:is_explosion",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:resistance (preferred group fundamentum:grains)"
+      ],
+      "flavour": "Crystallized remnant of the detonate reaction."
+    },
+    {
+      "id": "fulgurum:reaction_electrocute",
+      "category": "reactions",
+      "title": "Electrocute",
+      "subtitle": "fundamentum:electrocute",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/electrocute",
+      "order": 3,
+      "facts": [
+        "Basin elements: #fundamentum:element/electric, #fundamentum:element/water",
+        "Cairn radius: 12 blocks",
+        "Salt effect: minecraft:haste (preferred group fundamentum:sugars)"
+      ],
+      "flavour": "Crystallized remnant of the electrocute reaction."
+    },
+    {
+      "id": "fulgurum:reaction_freeze",
+      "category": "reactions",
+      "title": "Freeze",
+      "subtitle": "fundamentum:freeze",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/freeze",
+      "order": 4,
+      "facts": [
+        "Basin elements: #fundamentum:element/ice, #fundamentum:element/water",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:slow_falling (preferred group fundamentum:fruits)"
+      ],
+      "flavour": "Crystallized remnant of the freeze reaction."
+    },
+    {
+      "id": "fulgurum:reaction_melt",
+      "category": "reactions",
+      "title": "Melt",
+      "subtitle": "fundamentum:melt",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/melt",
+      "order": 5,
+      "facts": [
+        "Basin elements: #fundamentum:element/fire, #fundamentum:element/ice",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:fire_resistance (preferred group fundamentum:proteins)"
+      ],
+      "flavour": "Crystallized remnant of the melt reaction."
+    },
+    {
+      "id": "fulgurum:reaction_overload",
+      "category": "reactions",
+      "title": "Overload",
+      "subtitle": "fundamentum:overload",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/overload",
+      "order": 6,
+      "facts": [
+        "Basin elements: #fundamentum:element/fire, #fundamentum:element/electric",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:speed (preferred group fundamentum:proteins)"
+      ],
+      "flavour": "Crystallized remnant of the overload reaction."
+    },
+    {
+      "id": "fulgurum:reaction_quench",
+      "category": "reactions",
+      "title": "Quench",
+      "subtitle": "fundamentum:quench",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/quench",
+      "order": 7,
+      "facts": [
+        "Basin elements: #fundamentum:element/ice, #fundamentum:element/fire",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:absorption (preferred group fundamentum:fruits)"
+      ],
+      "flavour": "Crystallized remnant of the quench reaction."
+    },
+    {
+      "id": "fulgurum:reaction_shatter",
+      "category": "reactions",
+      "title": "Shatter",
+      "subtitle": "fundamentum:shatter",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/shatter",
+      "order": 8,
+      "facts": [
+        "Basin elements: #fundamentum:element/ice, #minecraft:is_explosion",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:jump_boost (preferred group fundamentum:grains)"
+      ],
+      "flavour": "Crystallized remnant of the shatter reaction."
+    },
+    {
+      "id": "fulgurum:reaction_smother",
+      "category": "reactions",
+      "title": "Smother",
+      "subtitle": "fundamentum:smother",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/smother",
+      "order": 9,
+      "facts": [
+        "Basin elements: #fundamentum:element/water, #fundamentum:element/fire",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:water_breathing (preferred group fundamentum:vegetables)"
+      ],
+      "flavour": "Crystallized remnant of the smother reaction."
+    },
+    {
+      "id": "fulgurum:reaction_soul_rend",
+      "category": "reactions",
+      "title": "Soul Rend",
+      "subtitle": "fundamentum:soul_rend",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/soul_rend",
+      "order": 10,
+      "facts": [
+        "Basin elements: #fundamentum:element/soul_fire, #fundamentum:element/shadow",
+        "Cairn radius: 12 blocks",
+        "Salt effect: minecraft:night_vision (preferred group fundamentum:sugars)"
+      ],
+      "flavour": "Crystallized remnant of the soul rend reaction."
+    },
+    {
+      "id": "fulgurum:reaction_vaporize",
+      "category": "reactions",
+      "title": "Vaporize",
+      "subtitle": "fundamentum:vaporize",
+      "icon": "fulgurum:reaction_shard",
+      "unlock": "fulgurum:reaction/vaporize",
+      "order": 11,
+      "facts": [
+        "Basin elements: #fundamentum:element/fire, #fundamentum:element/water",
+        "Cairn radius: 10 blocks",
+        "Salt effect: minecraft:regeneration (preferred group fundamentum:fruits)"
+      ],
+      "flavour": "Crystallized remnant of the vaporize reaction."
+    },
+    {
+      "id": "fulgurum:ampoules",
+      "category": "basics",
+      "title": "Ampoules and Phials",
+      "subtitle": "Field Alchemy",
+      "icon": "fulgurum:elemental_ampoule",
+      "order": 4,
+      "facts": [
+        "Elemental Ampoules shatter where they land and splash their element on nearby mobs, leaving an aura for the next hit to react with.",
+        "An ampoule that breaks beside a Reaction Basin primes it, the same as dropping in an element item.",
+        "A glass bottle and a Reaction Salt make 2 Reaction Phials of that reaction. A thrown phial bursts with a short version of it."
+      ],
+      "flavour": "Every element fits in blown glass."
+    },
+    {
+      "id": "fulgurum:crucible",
+      "category": "basics",
+      "title": "Vitreous Crucible",
+      "subtitle": "Multiblock Array",
+      "icon": "fulgurum:reaction_basin",
+      "order": 5,
+      "facts": [
+        "Frame a Reaction Basin with Vitrified Basalt Bricks in the corners, Fulgurite Grates on the sides and Chiseled Vitrified Basalt beneath, then Calcined Saltstone Pillars in the top corners.",
+        "Sneak and use a Fulgurite Rod on an empty Reaction Basin to show or hide the frame.",
+        "A formed crucible doubles shard yield, transmutes up to 8 held items at once and runs crucible recipes."
+      ],
+      "flavour": "Architecture shapes precipitation."
+    },
+    {
+      "id": "fulgurum:moons_and_pedestals",
+      "category": "basics",
+      "title": "Moons and Pedestals",
+      "subtitle": "Resonance",
+      "icon": "fulgurum:reaction_pedestal",
+      "order": 6,
+      "facts": [
+        "Under a special moon, Catcher Spires and the Fulgurite Rod catch more shards and basins give more.",
+        "A Reaction Pedestal holding a shard or core that matches a nearby Warding Cairn widens the cairn's reach.",
+        "A Refraction Monocle worn in the head slot shows Jade assays without holding the Assaying Glass."
+      ],
+      "flavour": "Crystals answer both sky and stone."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "reaction": "fundamentum:vaporize",
+  "name": "item.fulgurum.reaction.vaporize",
+  "primary_color": "#FF7F6B",
+  "secondary_color": "#D6F0FF",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/fire",
+    "#fundamentum:element/water"
+  ],
+  "cairn": {
+    "radius": 10,
+    "damage_multiplier": 1.15
+  },
+  "salt": {
+    "effect": "minecraft:regeneration",
+    "duration": 180,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:fruits",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 1
+  },
+  "prism": {
+    "damage_multiplier": 1.15
+  }
+}

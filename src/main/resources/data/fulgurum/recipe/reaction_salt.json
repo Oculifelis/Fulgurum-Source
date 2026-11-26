@@ -1,0 +1,11 @@
+{
+  "type": "fulgurum:shapeless_keep_reaction",
+  "category": "misc",
+  "ingredients": [
+    "fulgurum:reaction_shard"
+  ],
+  "result": {
+    "id": "fulgurum:reaction_salt",
+    "count": 2
+  }
+}

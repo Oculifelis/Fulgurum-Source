@@ -1,0 +1,6 @@
+{
+  "moon": "fundamentum:psychedelic",
+  "shard_yield_multiplier": 2,
+  "capture_chance_bonus": 0.25,
+  "crucible_bonus_shard": true
+}

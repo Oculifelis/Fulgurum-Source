@@ -1,0 +1,32 @@
+{
+  "reaction": "fundamentum:soul_rend",
+  "name": "item.fulgurum.reaction.soul_rend",
+  "primary_color": "#39D6D6",
+  "secondary_color": "#8BF7F7",
+  "capture_chance": 1.0,
+  "basin_yield": 1,
+  "basin_inputs": [
+    "#fundamentum:element/soul_fire",
+    "#fundamentum:element/shadow"
+  ],
+  "cairn": {
+    "radius": 12,
+    "damage_multiplier": 1.25,
+    "target_creatures": [
+      "undead"
+    ]
+  },
+  "salt": {
+    "effect": "minecraft:night_vision",
+    "duration": 400,
+    "amplifier": 0,
+    "preferred_food_group": "fundamentum:sugars",
+    "matched_duration_multiplier": 1.5,
+    "matched_amplifier_bonus": 0
+  },
+  "prism": {
+    "damage_multiplier": 1.2,
+    "ignite_soul_fire": true,
+    "bonus_creature_type": "undead"
+  }
+}

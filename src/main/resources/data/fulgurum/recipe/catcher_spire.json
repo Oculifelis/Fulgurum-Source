@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    " A ",
+    "BBB"
+  ],
+  "key": {
+    "R": "minecraft:lightning_rod",
+    "A": "minecraft:amethyst_shard",
+    "B": "minecraft:polished_basalt"
+  },
+  "result": {
+    "id": "fulgurum:catcher_spire",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:woven_crystal_lattice",
+  "result": {
+    "id": "fulgurum:crystal_lattice",
+    "count": 1
+  }
+}

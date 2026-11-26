@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "fulgurum:block/fulgurite_bricks"
+  }
+}

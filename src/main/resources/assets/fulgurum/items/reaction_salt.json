@@ -1,0 +1,13 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fulgurum:item/reaction_salt",
+    "tints": [
+      {
+        "type": "fulgurum:reaction",
+        "secondary": true,
+        "default": 14084341
+      }
+    ]
+  }
+}

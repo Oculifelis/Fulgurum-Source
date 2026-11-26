@@ -1,0 +1,9 @@
+{
+  "reaction": "fundamentum:shatter",
+  "input": [
+    "fulgurum:fulgurite_grate"
+  ],
+  "output": "fulgurum:crystal_lattice",
+  "count": 4,
+  "max_batch": 8
+}

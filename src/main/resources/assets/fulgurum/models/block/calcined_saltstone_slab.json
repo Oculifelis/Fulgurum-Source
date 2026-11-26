@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fulgurum:block/calcined_saltstone",
+    "top": "fulgurum:block/calcined_saltstone",
+    "side": "fulgurum:block/calcined_saltstone"
+  }
+}

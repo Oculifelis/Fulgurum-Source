@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "fulgurum:block/polished_vitrified_basalt",
+    "top": "fulgurum:block/polished_vitrified_basalt",
+    "side": "fulgurum:block/polished_vitrified_basalt"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "fulgurum:shapeless_keep_reaction",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "fulgurum:reaction_salt"
+  ],
+  "result": {
+    "id": "fulgurum:reaction_phial",
+    "count": 2
+  }
+}

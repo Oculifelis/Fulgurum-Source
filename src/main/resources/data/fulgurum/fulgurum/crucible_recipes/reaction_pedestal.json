@@ -1,0 +1,9 @@
+{
+  "reaction": "fundamentum:soul_rend",
+  "input": [
+    "fulgurum:chiseled_vitrified_basalt"
+  ],
+  "output": "fulgurum:reaction_pedestal",
+  "count": 1,
+  "max_batch": 4
+}

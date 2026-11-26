@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:amethyst_shard",
+    "minecraft:lapis_lazuli",
+    "minecraft:ender_pearl"
+  ],
+  "element": "#fundamentum:element/arcane",
+  "charges": 2
+}

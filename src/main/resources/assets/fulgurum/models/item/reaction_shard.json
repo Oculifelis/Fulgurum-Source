@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fulgurum:item/reaction_shard",
+    "layer1": "fulgurum:item/reaction_shard_glint"
+  }
+}

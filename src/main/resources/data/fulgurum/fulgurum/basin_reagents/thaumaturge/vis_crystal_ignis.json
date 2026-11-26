@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "items": [
+    "thaumaturge:crystal_ignis"
+  ],
+  "element": "#fundamentum:element/fire",
+  "charges": 2
+}

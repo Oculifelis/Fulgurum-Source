@@ -1,0 +1,14 @@
+{
+  "item": "fulgurum:reaction_phial",
+  "throw_speed": 1.4,
+  "gravity": 0.045,
+  "pierce": 0,
+  "damage": 2.0,
+  "damage_multiplier": 1.0,
+  "sticks_in_target": false,
+  "breaks_on_hit": true,
+  "consumable": true,
+  "max_ticks": 120,
+  "spin": "tumble",
+  "spin_speed": 40
+}

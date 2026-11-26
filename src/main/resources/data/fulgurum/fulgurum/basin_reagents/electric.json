@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:copper_ingot",
+    "minecraft:redstone",
+    "minecraft:lightning_rod"
+  ],
+  "element": "#fundamentum:element/electric",
+  "charges": 2
+}

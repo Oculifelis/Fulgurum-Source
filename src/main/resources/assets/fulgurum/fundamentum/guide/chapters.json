@@ -1,0 +1,12 @@
+{
+  "title": "Fulgurum",
+  "icon": "fulgurum:reaction_shard",
+  "chapters": [
+    {
+      "id": "fulgurum:overview",
+      "title": "Fulgurum",
+      "icon": "fulgurum:catcher_spire",
+      "order": 1
+    }
+  ]
+}

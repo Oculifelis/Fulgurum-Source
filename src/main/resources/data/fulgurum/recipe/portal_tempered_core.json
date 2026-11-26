@@ -1,0 +1,9 @@
+{
+  "type": "fundamentum:portal_crafting",
+  "ingredient": "fulgurum:reaction_shard",
+  "result": {
+    "id": "fulgurum:tempered_core",
+    "count": 1
+  },
+  "keep_components": true
+}

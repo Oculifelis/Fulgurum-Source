@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "items": [
+    "thaumaturge:phial"
+  ],
+  "element": "#fundamentum:element/ice",
+  "charges": 3,
+  "component": {
+    "type": "thaumaturge:aspects",
+    "contains": "thaumaturge:gelum",
+    "sample": [
+      {
+        "aspect": "thaumaturge:gelum",
+        "amount": 10
+      }
+    ]
+  },
+  "remainder": "thaumaturge:phial"
+}

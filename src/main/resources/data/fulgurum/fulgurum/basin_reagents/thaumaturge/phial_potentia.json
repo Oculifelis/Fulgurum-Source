@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ],
+  "items": [
+    "thaumaturge:phial"
+  ],
+  "element": "#fundamentum:element/electric",
+  "charges": 3,
+  "component": {
+    "type": "thaumaturge:aspects",
+    "contains": "thaumaturge:potentia",
+    "sample": [
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 10
+      }
+    ]
+  },
+  "remainder": "thaumaturge:phial"
+}

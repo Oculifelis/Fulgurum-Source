@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:vitrified_basalt",
+  "result": {
+    "id": "fulgurum:polished_vitrified_basalt",
+    "count": 1
+  }
+}

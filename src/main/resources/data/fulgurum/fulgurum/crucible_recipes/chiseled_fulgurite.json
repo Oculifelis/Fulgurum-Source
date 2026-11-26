@@ -1,0 +1,9 @@
+{
+  "reaction": "fundamentum:overload",
+  "input": [
+    "fulgurum:fulgurite_bricks"
+  ],
+  "output": "fulgurum:chiseled_fulgurite",
+  "count": 2,
+  "max_batch": 8
+}
