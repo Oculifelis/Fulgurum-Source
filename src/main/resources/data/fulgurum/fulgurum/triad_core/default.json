@@ -1,0 +1,9 @@
+{
+  "require_pedestal_base": true,
+  "radius_bonus_blocks": 2.0,
+  "hard_max_radius_blocks": 16.0,
+  "forbid_duplicate_ward_rules": true,
+  "allow_cairn_lenses_with_triad": false,
+  "bell_toggle_range_blocks": 8,
+  "bell_toggle_cooldown_ticks": 20
+}

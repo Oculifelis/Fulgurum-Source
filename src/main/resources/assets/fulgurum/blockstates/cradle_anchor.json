@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "docked=false": {
+      "model": "fulgurum:block/cradle_anchor"
+    },
+    "docked=true": {
+      "model": "fulgurum:block/cradle_anchor_docked"
+    }
+  }
+}

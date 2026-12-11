@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "EHE",
+    "BBB"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "E": "fulgurum:ember_saltstone",
+    "H": "fulgurum:hearth_shard",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:warming_cairn",
+    "count": 1
+  }
+}

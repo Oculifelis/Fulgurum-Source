@@ -1,0 +1,9 @@
+{
+  "catalyst_cooldown_ticks": 100,
+  "basin_cooldown_ticks": 80,
+  "max_adjacent_basins": 2,
+  "campanile_progress_gain": 0.12,
+  "solo_vanilla_progress_gain": 0.06,
+  "storm_toll_progress_gain": 0.24,
+  "max_vertical_bell_gap": 2
+}

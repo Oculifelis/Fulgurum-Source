@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/warming_cairn"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/warming_cairn"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/warming_cairn"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/warming_cairn"
+    }
+  }
+}

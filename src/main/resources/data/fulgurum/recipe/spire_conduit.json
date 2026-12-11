@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    " S ",
+    " C "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "S": "fulgurum:calcined_saltstone"
+  },
+  "result": {
+    "id": "fulgurum:spire_conduit",
+    "count": 3
+  }
+}

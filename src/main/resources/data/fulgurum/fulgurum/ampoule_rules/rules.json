@@ -1,0 +1,9 @@
+{
+  "splash_radius": 2.5,
+  "aura_duration_ticks": 100,
+  "throw_cooldown_ticks": 25,
+  "direct_damage": 0.0,
+  "reaction_trigger_damage": 1.0,
+  "triggers_catcher_spire": true,
+  "dispenser_throwable": true
+}

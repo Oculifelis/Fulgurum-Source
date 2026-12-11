@@ -1,0 +1,10 @@
+{
+  "aura_duration_ticks": 100,
+  "splash_radius_blocks": 1.0,
+  "direct_damage": 0.0,
+  "reaction_trigger_damage": 1.0,
+  "trigger_on_hostiles_only": true,
+  "water_washes_away": true,
+  "dispenser_placeable": true,
+  "check_interval_ticks": 4
+}

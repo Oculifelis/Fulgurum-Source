@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fulgurum:block/salt_glazed_brick",
+    "top": "fulgurum:block/salt_glazed_brick",
+    "side": "fulgurum:block/salt_glazed_brick"
+  }
+}

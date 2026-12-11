@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CVC",
+    "BGB",
+    "CVC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "V": "fulgurum:vitrified_glass",
+    "B": "fulgurum:vitrified_basalt",
+    "G": "fulgurum:calcined_saltstone"
+  },
+  "result": {
+    "id": "fulgurum:ward_gate_jamb",
+    "count": 2
+  }
+}

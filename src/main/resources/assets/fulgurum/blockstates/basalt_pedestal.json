@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/basalt_pedestal"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/basalt_pedestal"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/basalt_pedestal"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/basalt_pedestal"
+    }
+  }
+}

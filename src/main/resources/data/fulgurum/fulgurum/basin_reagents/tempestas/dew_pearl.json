@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tempestas"
+    }
+  ],
+  "items": [
+    "tempestas:dew_pearl"
+  ],
+  "element": "#fundamentum:element/water",
+  "charges": 2
+}

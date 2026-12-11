@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/lightning_catcher"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/lightning_catcher"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/lightning_catcher"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/lightning_catcher"
+    }
+  }
+}

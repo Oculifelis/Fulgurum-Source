@@ -54,8 +54,10 @@ dependencies {
         runtimeOnly "maven.modrinth:jade:${jade_version}"
     }
     // Thaumaturge compat (aspects, crystal and phial reagents) is data only; the GameTests load it when the jars are in libs.
-    if (file('libs/thaumaturge-26.1.2-NeoForge-1.1.0.jar').exists()) {
-        gametestRuntimeOnly files('libs/thaumaturge-26.1.2-NeoForge-1.1.0.jar', 'libs/lithostitched-1.8.1-neoforge-26.1.jar')
+    // Only jars built for this Minecraft version are picked up.
+    def thaumJars = fileTree('libs') { include "thaumaturge-${minecraft_version}-NeoForge-*.jar", "lithostitched-*-neoforge-${minecraft_version}.jar" }
+    if (!thaumJars.filter { it.name.startsWith('thaumaturge') }.isEmpty()) {
+        gametestRuntimeOnly thaumJars
     }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -125,4 +127,11 @@ tasks.named('processResources') {
     filesMatching('META-INF/neoforge.mods.toml') { expand mod_version: project.mod_version }
     from('LICENSE') { into 'META-INF' }
     from('COPYING') { into 'META-INF' }
+}
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
 }

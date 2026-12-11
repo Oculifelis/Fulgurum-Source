@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "fulgurum:calcined_saltstone",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "fulgurum:glaze_slurry",
+    "count": 4
+  }
+}

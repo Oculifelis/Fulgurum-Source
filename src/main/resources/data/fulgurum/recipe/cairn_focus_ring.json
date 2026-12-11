@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "AFA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "F": "fulgurum:lens_frame"
+  },
+  "result": {
+    "id": "fulgurum:cairn_focus_ring",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fulgurum:item/arc_compass",
+    "layer1": "fulgurum:item/arc_compass_needle_07"
+  }
+}

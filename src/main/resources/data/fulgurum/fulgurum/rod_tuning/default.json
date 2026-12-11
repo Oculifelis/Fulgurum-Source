@@ -1,0 +1,7 @@
+{
+  "charges_per_tune": 50,
+  "matching_pure_weight_bonus": 0.15,
+  "campanile_discord_radius": 6.0,
+  "campanile_discord_ticks": 80,
+  "campanile_pulse_cooldown_ticks": 60
+}

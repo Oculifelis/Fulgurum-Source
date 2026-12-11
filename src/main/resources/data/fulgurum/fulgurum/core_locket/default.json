@@ -1,0 +1,8 @@
+{
+  "base_stability_charges": 120,
+  "nether_core_matching_resistance": 0.18,
+  "end_core_all_elements_resistance": 0.10,
+  "max_combined_element_resistance_cap": 0.65,
+  "charge_drain_debounce_ticks": 15,
+  "prevent_locket_destruction_on_empty": true
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fulgurum:block/salt_glazed_slab"
+    },
+    "type=double": {
+      "model": "fulgurum:block/salt_glazed_brick"
+    },
+    "type=top": {
+      "model": "fulgurum:block/salt_glazed_slab_top"
+    }
+  }
+}

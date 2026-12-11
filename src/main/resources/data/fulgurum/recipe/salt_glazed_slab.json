@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": "fulgurum:salt_glazed_brick"
+  },
+  "result": {
+    "id": "fulgurum:salt_glazed_slab",
+    "count": 6
+  }
+}

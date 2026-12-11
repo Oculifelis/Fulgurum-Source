@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " Q ",
+    "QFQ",
+    " Q "
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "F": "fulgurum:lens_frame"
+  },
+  "result": {
+    "id": "fulgurum:cairn_corridor_lens",
+    "count": 1
+  }
+}

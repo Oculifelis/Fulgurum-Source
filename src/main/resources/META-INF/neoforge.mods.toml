@@ -13,41 +13,41 @@ Fulgurum captures the physical remnants of elemental reactions as crystal shards
 [[dependencies.fulgurum]]
     modId="neoforge"
     type="required"
-    versionRange="[26.1.2.122,)"
+    versionRange="[26.2.0.93,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.fulgurum]]
     modId="minecraft"
     type="required"
-    versionRange="[26.1.2]"
+    versionRange="[26.2,26.3)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.fulgurum]]
     modId="fundamentum"
     type="required"
-    versionRange="[2.0.0,)"
+    versionRange="[2.3.0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.fulgurum]]
     modId="curios"
     type="required"
-    versionRange="[15.0.0,)"
+    versionRange="[16.0.0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.fulgurum]]
     modId="jei"
     type="optional"
-    versionRange="[29.0,)"
+    versionRange="[30.0,)"
     ordering="NONE"
     side="CLIENT"
 
 [[dependencies.fulgurum]]
     modId="jade"
     type="optional"
-    versionRange="[26.1,)"
+    versionRange="[26.2,)"
     ordering="NONE"
     side="BOTH"

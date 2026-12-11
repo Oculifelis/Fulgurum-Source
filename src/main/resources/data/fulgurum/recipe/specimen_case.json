@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "fulgurum:vitrified_glass"
+  },
+  "result": {
+    "id": "fulgurum:specimen_case",
+    "count": 2
+  }
+}

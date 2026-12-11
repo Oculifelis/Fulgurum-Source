@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "fulgurum:assaying_glass",
+    "fulgurum:assaying_monocle",
+    "fulgurum:crystal_loupe",
+    "fulgurum:arc_fork",
+    "fulgurum:arc_compass",
+    {
+      "id": "perigee:moon_card",
+      "required": false
+    },
+    {
+      "id": "perigee:lunar_needle",
+      "required": false
+    },
+    {
+      "id": "campanile:pitch_pipe",
+      "required": false
+    },
+    {
+      "id": "lararium:tuning_fork",
+      "required": false
+    }
+  ]
+}

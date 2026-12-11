@@ -1,0 +1,8 @@
+{
+  "reaction": "fundamentum:overload",
+  "input": [
+    "minecraft:charcoal"
+  ],
+  "output": "fulgurum:hearth_shard",
+  "count": 1
+}

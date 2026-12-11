@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "campanile"
+    }
+  ],
+  "effect": "campanile:discord",
+  "capture_chance_bonus": 0.5,
+  "bonus_shards": 1,
+  "bell_items": "#campanile:handbells",
+  "required_component": "campanile:tuning",
+  "echo_radius": 8.0,
+  "echo_aura_seconds": 6,
+  "echo_cooldown_ticks": 60,
+  "echo_durability_cost": 0
+}

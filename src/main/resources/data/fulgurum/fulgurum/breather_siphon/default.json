@@ -1,0 +1,8 @@
+{
+  "breaths_per_catch_standard": 1,
+  "breaths_per_catch_pure": 2,
+  "siphon_cooldown_ticks": 100,
+  "heart_feed_cooldown_ticks": 60,
+  "room_search_radius": 4,
+  "max_stored_comparator_charges": 4
+}

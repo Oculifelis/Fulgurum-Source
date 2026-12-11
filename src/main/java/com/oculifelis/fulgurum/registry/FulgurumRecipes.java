@@ -12,6 +12,8 @@ public final class FulgurumRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<KeepReactionRecipe>> SHAPELESS_KEEP_REACTION =
         SERIALIZERS.register("shapeless_keep_reaction", () -> KeepReactionRecipe.SERIALIZER);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<TuneRodRecipe>> TUNE_ROD =
+        SERIALIZERS.register("tune_rod", () -> TuneRodRecipe.SERIALIZER);
 
     private FulgurumRecipes() {}
 

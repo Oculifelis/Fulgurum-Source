@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "CFC",
+    " R "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "F": "fulgurum:fulgurite_block",
+    "R": "minecraft:compass"
+  },
+  "result": {
+    "id": "fulgurum:arc_compass",
+    "count": 1
+  }
+}

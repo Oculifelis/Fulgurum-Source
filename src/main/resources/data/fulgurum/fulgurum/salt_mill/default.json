@@ -1,0 +1,7 @@
+{
+  "meals_per_salt": 4,
+  "max_meals_per_click": 8,
+  "allow_reseasoning": false,
+  "spice_rack_link_radius": 2,
+  "rack_allowed_salts_tag": "fulgurum:spice_rack_salts"
+}

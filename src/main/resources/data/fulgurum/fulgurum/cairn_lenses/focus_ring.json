@@ -1,0 +1,7 @@
+{
+  "item": "fulgurum:cairn_focus_ring",
+  "shape": "sphere",
+  "radius_multiplier": 0.5,
+  "potency_bonus": 1,
+  "potency_step": 0.5
+}

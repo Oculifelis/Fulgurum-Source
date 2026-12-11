@@ -73,8 +73,15 @@ public class KeepReactionRecipe extends NormalCraftingRecipe {
             return false;
         }
         List<ItemStack> present = new ArrayList<>(input.ingredientCount());
+        Identifier seen = null;
         for (ItemStack stack : input.items()) {
-            if (!stack.isEmpty()) present.add(stack);
+            if (stack.isEmpty()) continue;
+            present.add(stack);
+            Identifier id = stack.get(FulgurumComponents.REACTION_ID.get());
+            if (id == null) continue;
+            // every attuned input must carry the same reaction
+            if (seen != null && !seen.equals(id)) return false;
+            seen = id;
         }
         return RecipeMatcher.findMatches(present, this.ingredients) != null;
     }
@@ -86,9 +93,15 @@ public class KeepReactionRecipe extends NormalCraftingRecipe {
             Identifier id = stack.isEmpty() ? null : stack.get(FulgurumComponents.REACTION_ID.get());
             if (id != null) {
                 out.set(FulgurumComponents.REACTION_ID.get(), id);
+                if (out.is(FulgurumItems.REACTION_SALT.get()) && stack.is(FulgurumItems.REACTION_SHARD.get())
+                    && com.oculifelis.fulgurum.api.ShardGradeHelper.hasGrade(stack)) {
+                    out.setCount(Math.max(1, com.oculifelis.fulgurum.api.ShardGradeHelper.saltYield(
+                        com.oculifelis.fulgurum.api.ShardGradeHelper.getGrade(stack))));
+                }
                 break;
             }
         }
+        if (out.getItem() instanceof ReactionArrowItem) ReactionArrowItem.tint(out);
         return out;
     }
 

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/salt_mill"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/salt_mill"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/salt_mill"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/salt_mill"
+    }
+  }
+}

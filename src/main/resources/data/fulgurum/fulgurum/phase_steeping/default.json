@@ -1,0 +1,17 @@
+{
+  "solo_night_radius_bonus": 2.0,
+  "solo_steep_ticks": 600,
+  "perigee_night_radius_bonus": 4.0,
+  "perigee_steep_ticks": 400,
+  "night_start": 13000,
+  "night_end": 23000,
+  "pull_strength": 0.08,
+  "brine_traits": {
+    "fulgurum:night": {},
+    "perigee:full_brine": {"night_bonus_multiplier": 1.25},
+    "perigee:waxing_brine": {"gentle_item_pull": true},
+    "perigee:new_brine": {"hide_cairn_particles": true},
+    "perigee:waning_brine": {"day_bonus_fraction": 0.5},
+    "perigee:perigee_brine": {"night_bonus_multiplier": 1.5}
+  }
+}

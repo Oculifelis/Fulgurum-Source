@@ -1,0 +1,12 @@
+{
+  "coatings": [
+    {
+      "from": "fulgurum:calcined_saltstone",
+      "to": "fulgurum:salt_glazed_brick"
+    },
+    {
+      "from": "fulgurum:vitrified_basalt",
+      "to": "fulgurum:salt_glazed_brick"
+    }
+  ]
+}

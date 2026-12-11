@@ -27,7 +27,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.Optional;
 
-public class ReactionBasinBlockEntity extends BlockEntity {
+public class ReactionBasinBlockEntity extends BlockEntity implements JadeInfo {
     public static final int MAX_HELD = 8;
     public static final FId CRUCIBLE = FId.of("fulgurum", "vitreous_crucible");
 
@@ -36,6 +36,9 @@ public class ReactionBasinBlockEntity extends BlockEntity {
     private Identifier heldItemId;
     private int heldItemCount;
     private Identifier heldReactionId;
+    private double groundProgress;
+    private Identifier lastReaction;
+    private long lastCatalyzed = Long.MIN_VALUE / 2;
 
     public ReactionBasinBlockEntity(BlockPos pos, BlockState state) {
         super(FulgurumBlockEntities.REACTION_BASIN.get(), pos, state);
@@ -58,6 +61,39 @@ public class ReactionBasinBlockEntity extends BlockEntity {
 
     public int charges() {
         return charges;
+    }
+
+    @Override
+    public void jadeLines(java.util.function.Consumer<net.minecraft.network.chat.Component> out) {
+        if (groundProgress > 0) {
+            out.accept(net.minecraft.network.chat.Component.translatable("jade.fulgurum.basin_ground",
+                (int) Math.round(groundProgress * 100)));
+        }
+    }
+
+    /** Progress toward a bonus shard from charges a Ground Stake forwards (0..1). */
+    public double groundProgress() {
+        return groundProgress;
+    }
+
+    /**
+     * Adds grounded charge from a reaction. Each full unit of progress drops one Reaction Shard of that reaction on top
+     * of the basin, graded like a basin reagent catch.
+     */
+    public void addGroundCharge(Identifier reactionId, double gain) {
+        if (level == null || level.isClientSide() || gain <= 0) return;
+        lastReaction = reactionId;
+        groundProgress += gain;
+        while (groundProgress >= 1.0 - 1.0E-9) {
+            groundProgress = Math.max(0.0, groundProgress - 1.0);
+            ItemStack shard = FulgurumItems.createShard(reactionId, 1);
+            com.oculifelis.fulgurum.api.ShardGradeHelper.setGrade(shard,
+                com.oculifelis.fulgurum.api.ShardGradeHelper.roll(level,
+                    com.oculifelis.fulgurum.api.ShardGradeHelper.BASIN_REAGENT));
+            Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
+                worldPosition.getZ() + 0.5, shard);
+        }
+        sync();
     }
 
     public ItemStack heldItem() {
@@ -126,6 +162,22 @@ public class ReactionBasinBlockEntity extends BlockEntity {
         return out;
     }
 
+    /** The last reaction this basin made or was grounded with, or null. */
+    public Identifier lastReaction() {
+        return lastReaction;
+    }
+
+    /**
+     * A Crystal Striker Plate catalysis (week 22): adds {@code gain} toward the bonus shard of the basin's last reaction.
+     * A basin that has never reacted, or was catalysed less than {@code cooldown} ticks ago, takes nothing.
+     */
+    public boolean catalyze(double gain, long now, int cooldown) {
+        if (lastReaction == null || gain <= 0 || now - lastCatalyzed < cooldown) return false;
+        lastCatalyzed = now;
+        addGroundCharge(lastReaction, gain);
+        return true;
+    }
+
     public void prime(String element, int addCharges) {
         if (element == null || element.isBlank()) return;
         if (primedElement.equals(element)) {
@@ -151,7 +203,9 @@ public class ReactionBasinBlockEntity extends BlockEntity {
         if (incomingElement == null || incomingElement.isBlank()) return ItemStack.EMPTY;
         String baseElement = primedElement;
         boolean usedClimate = false;
-        if (baseElement.isBlank() && level != null && level.canSeeSky(worldPosition.above())) {
+        if (baseElement.isBlank() && level != null && com.oculifelis.fulgurum.content.FulgurumLinks.basinOpen(
+                level.canSeeSky(worldPosition.above()),
+                com.oculifelis.fulgurum.content.FulgurumLinks.lunarBeam(level, worldPosition), level.getRandom())) {
             Optional<String> ambient = FulgurumTables.findAmbientClimateElement(level, worldPosition);
             if (ambient.isPresent() && !ambient.get().equals(incomingElement)) {
                 baseElement = ambient.get();
@@ -171,6 +225,7 @@ public class ReactionBasinBlockEntity extends BlockEntity {
             return ItemStack.EMPTY;
         }
         ReactionEntry entry = match.get();
+        lastReaction = entry.reaction();
         if (!usedClimate) {
             charges--;
             if (charges <= 0) {
@@ -183,12 +238,21 @@ public class ReactionBasinBlockEntity extends BlockEntity {
         if (!input.isEmpty()) {
             ItemStack made = transmute(entry.reaction(), input, formed);
             if (!made.isEmpty()) {
+                if (level != null && made.is(com.oculifelis.fulgurum.content.Warming.GRADED_SHARDS)) {
+                    com.oculifelis.fulgurum.api.ShardGradeHelper.setGrade(made, com.oculifelis.fulgurum.api.ShardGradeHelper.roll(level,
+                        com.oculifelis.fulgurum.api.ShardGradeHelper.BASIN_REAGENT));
+                }
                 sync();
                 return made;
             }
         }
         sync();
-        return FulgurumItems.createShard(entry.reaction(), shardYield(entry.basinYield(), formed));
+        ItemStack shard = FulgurumItems.createShard(entry.reaction(), shardYield(entry.basinYield(), formed));
+        if (level != null) {
+            com.oculifelis.fulgurum.api.ShardGradeHelper.setGrade(shard, com.oculifelis.fulgurum.api.ShardGradeHelper.roll(level,
+                usedClimate ? com.oculifelis.fulgurum.api.ShardGradeHelper.BASIN_WEATHER : com.oculifelis.fulgurum.api.ShardGradeHelper.BASIN_REAGENT));
+        }
+        return shard;
     }
 
     /**
@@ -253,9 +317,12 @@ public class ReactionBasinBlockEntity extends BlockEntity {
         super.saveAdditional(out);
         out.putString("primed_element", primedElement);
         out.putInt("charges", charges);
+        out.putDouble("ground_progress", groundProgress);
         out.putString("held_item", heldItemId == null ? "" : heldItemId.toString());
         out.putInt("held_count", heldItemCount);
         out.putString("held_reaction", heldReactionId == null ? "" : heldReactionId.toString());
+        out.putString("last_reaction", lastReaction == null ? "" : lastReaction.toString());
+        out.putLong("last_catalyzed", lastCatalyzed);
     }
 
     @Override
@@ -263,11 +330,15 @@ public class ReactionBasinBlockEntity extends BlockEntity {
         super.loadAdditional(in);
         primedElement = in.getStringOr("primed_element", "");
         charges = in.getIntOr("charges", 0);
+        groundProgress = in.getDoubleOr("ground_progress", 0.0);
         String itemStr = in.getStringOr("held_item", "");
         heldItemId = itemStr.isEmpty() ? null : Identifier.parse(itemStr);
         heldItemCount = in.getIntOr("held_count", 0);
         String reactStr = in.getStringOr("held_reaction", "");
         heldReactionId = reactStr.isEmpty() ? null : Identifier.parse(reactStr);
+        String lastStr = in.getStringOr("last_reaction", "");
+        lastReaction = lastStr.isEmpty() ? null : Identifier.parse(lastStr);
+        lastCatalyzed = in.getLongOr("last_catalyzed", Long.MIN_VALUE / 2);
     }
 
     @Override

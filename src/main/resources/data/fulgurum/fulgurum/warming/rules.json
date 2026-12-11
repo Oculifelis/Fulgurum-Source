@@ -1,0 +1,18 @@
+{
+  "base_burn_ticks": 18000,
+  "thaw_radius": 10,
+  "vertical_range": 4,
+  "sweep_interval_ticks": 40,
+  "columns_per_sweep": 16,
+  "clears_entity_freeze": true,
+  "fuel_tag": "fulgurum:warming_fuels",
+  "protected_ice_tag": "fulgurum:permanent_ice",
+  "thaw": {
+    "minecraft:snow": "minecraft:air",
+    "minecraft:ice": "minecraft:water",
+    "minecraft:frosted_ice": "minecraft:water"
+  },
+  "melt_catch_radius": 8,
+  "melt_catch_chance": 0.25,
+  "melt_catch_reactions": ["fundamentum:melt"]
+}

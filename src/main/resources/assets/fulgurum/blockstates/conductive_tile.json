@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fulgurum:block/conductive_tile"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "lararium:guest_ledger",
+      "required": false
+    },
+    {
+      "id": "lararium:sanctuary_seal",
+      "required": false
+    }
+  ]
+}

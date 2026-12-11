@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "BVB",
+    " C "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "fulgurum:vitrified_basalt",
+    "V": "fulgurum:vitrified_glass"
+  },
+  "result": {
+    "id": "fulgurum:basalt_clasp",
+    "count": 2
+  }
+}

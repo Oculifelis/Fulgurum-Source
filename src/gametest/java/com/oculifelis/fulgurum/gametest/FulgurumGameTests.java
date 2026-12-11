@@ -13,6 +13,11 @@ import com.fundamentum.port.FVanilla;
 import com.fundamentum.slots.Slots;
 import com.oculifelis.fulgurum.Fulgurum;
 import com.oculifelis.fulgurum.data.FulgurumTables;
+import com.oculifelis.fulgurum.data.ReactionEntry;
+import com.oculifelis.fulgurum.data.StrikeRule;
+import com.oculifelis.fulgurum.mechanic.ReactionArrowHandler;
+import com.oculifelis.fulgurum.mechanic.StrikeHandler;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 import com.oculifelis.fulgurum.registry.FulgurumBlocks;
 import com.oculifelis.fulgurum.registry.FulgurumComponents;
 import com.oculifelis.fulgurum.registry.FulgurumEffects;
@@ -37,7 +42,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import com.mojang.authlib.GameProfile;
@@ -70,6 +75,7 @@ import java.util.function.Consumer;
 @EventBusSubscriber(modid = Fulgurum.MODID)
 public final class FulgurumGameTests {
     private static final String FIRE = "#fundamentum:element/fire";
+    private static final String WATER = "#fundamentum:element/water";
     private static final String ICE = "#fundamentum:element/ice";
     private static final String ELECTRIC = "#fundamentum:element/electric";
     private static final Identifier OVERLOAD = Identifier.fromNamespaceAndPath("fundamentum", "overload");
@@ -77,7 +83,11 @@ public final class FulgurumGameTests {
 
     private static final Map<String, Test> TESTS = new LinkedHashMap<>();
 
-    private record Test(Consumer<GameTestHelper> body, int maxTicks) {}
+    private record Test(Consumer<GameTestHelper> body, int maxTicks, String structure) {
+        Test(Consumer<GameTestHelper> body, int maxTicks) {
+            this(body, maxTicks, "empty");
+        }
+    }
 
     static {
         TESTS.put("reactions_loaded", new Test(FulgurumGameTests::reactionsLoaded, 40));
@@ -86,7 +96,7 @@ public final class FulgurumGameTests {
         TESTS.put("basin_climate_priming", new Test(FulgurumGameTests::basinClimatePriming, 40));
         TESTS.put("spire_capture", new Test(FulgurumGameTests::spireCapture, 200));
         TESTS.put("rod_capture", new Test(FulgurumGameTests::rodCapture, 60));
-        TESTS.put("cairn_scaling", new Test(FulgurumGameTests::cairnScaling, 40));
+        TESTS.put("cairn_scaling", new Test(FulgurumGameTests::cairnScaling, 40, "cairn_field"));
         TESTS.put("prism_effect", new Test(FulgurumGameTests::prismEffect, 40));
         TESTS.put("grounding_band", new Test(FulgurumGameTests::groundingBand, 40));
         TESTS.put("seasoned_food", new Test(FulgurumGameTests::seasonedFood, 40));
@@ -97,6 +107,13 @@ public final class FulgurumGameTests {
         TESTS.put("crucible_batch", new Test(FulgurumGameTests::crucibleBatch, 40));
         TESTS.put("moon_shard_bonus", new Test(FulgurumGameTests::moonShardBonus, 40));
         TESTS.put("pedestal_radius", new Test(FulgurumGameTests::pedestalRadius, 40));
+        TESTS.put("strike_vein", new Test(FulgurumGameTests::strikeVein, 40));
+        TESTS.put("strike_needs_spire", new Test(FulgurumGameTests::strikeNeedsSpire, 40));
+        TESTS.put("strike_basin_bonus", new Test(FulgurumGameTests::strikeBasinBonus, 40));
+        TESTS.put("cairn_chain", new Test(FulgurumGameTests::cairnChain, 40));
+        TESTS.put("reaction_arrow", new Test(FulgurumGameTests::reactionArrow, 40));
+        TESTS.put("discordant_capture_bonus", new Test(FulgurumGameTests::discordantCaptureBonus, 40));
+        TESTS.put("spire_bell_echo", new Test(FulgurumGameTests::spireBellEcho, 40));
     }
 
     private FulgurumGameTests() {}
@@ -114,7 +131,7 @@ public final class FulgurumGameTests {
                 event.registerEnvironment(Fulgurum.id("env_" + name), new TestEnvironmentDefinition.AllOf(List.of()));
             event.registerTest(Fulgurum.id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, Fulgurum.id(name)),
-                new TestData<>(env, Fulgurum.id("empty"), test.maxTicks(), 0, true)));
+                new TestData<>(env, Fulgurum.id(test.structure()), test.maxTicks(), 0, true)));
         });
     }
 
@@ -328,7 +345,7 @@ public final class FulgurumGameTests {
         BlockPos spireAbs = helper.absolutePos(spireRel);
         check(helper, ChunkBlockIndex.SPIRES.findWithin(level, spireAbs, 0).contains(spireAbs), "spire not in the chunk index");
 
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 4));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 4));
         applyAura(zombie, FIRE);
         DamageSource electric = SharedDamage.source(level, SharedDamage.ELECTRIC);
         FVanilla.hurt(zombie, electric, 2.0F);
@@ -353,7 +370,7 @@ public final class FulgurumGameTests {
      * A player that is never added to the player list. The mock player from GameTestHelper joins the server, and
      * Curios then tries to sync its slots over a connection that never negotiated the Curios channel.
      */
-    private static ServerPlayer testPlayer(GameTestHelper helper) {
+    static ServerPlayer testPlayer(GameTestHelper helper) {
         FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "fulgurum_test"));
         net.minecraft.world.phys.Vec3 at = helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 2, 1.5));
         player.setPos(at.x, at.y, at.z);
@@ -368,7 +385,7 @@ public final class FulgurumGameTests {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = testPlayer(helper);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(FulgurumItems.FULGURITE_ROD.get()));
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
         applyAura(zombie, FIRE);
         FVanilla.hurt(zombie, SharedDamage.source(level, SharedDamage.ELECTRIC, player), 2.0F);
         boolean got = false;
@@ -394,12 +411,13 @@ public final class FulgurumGameTests {
 
     private static void cairnScaling(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos cairnRel = new BlockPos(1, 2, 1);
+        // Keep the target beyond the 32-block reach of cairns in neighboring test structures.
+        BlockPos cairnRel = new BlockPos(1, 44, 1);
         helper.setBlock(cairnRel.below(), Blocks.STONE);
         helper.setBlock(cairnRel, FulgurumBlocks.WARDING_CAIRN.get());
         WardingCairnBlockEntity cairn = helper.getBlockEntity(cairnRel, WardingCairnBlockEntity.class);
         BlockPos cairnAbs = helper.absolutePos(cairnRel);
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, cairnRel.east(3));
         DamageSource src = SharedDamage.source(level, SharedDamage.ELECTRIC);
 
         near(helper, postReaction(helper, zombie, src, 10.0F), 10.0, "empty cairn");
@@ -413,6 +431,119 @@ public final class FulgurumGameTests {
         helper.setBlock(cairnRel, Blocks.AIR);
         check(helper, !ChunkBlockIndex.CAIRNS.findWithin(level, cairnAbs, 0).contains(cairnAbs), "removed cairn left in index");
         near(helper, postReaction(helper, zombie, src, 10.0F), 10.0, "after cairn removal");
+        helper.succeed();
+    }
+
+    // --- 1.3.0: strikes, chains, arrows ---
+
+    private static StrikeRule strikeRule() {
+        return FulgurumTables.STRIKES.entries().values().iterator().next();
+    }
+
+    private static void sandColumn(GameTestHelper helper, BlockPos base, int height) {
+        helper.setBlock(base.below(), Blocks.STONE);
+        for (int i = 0; i < height; i++) helper.setBlock(base.above(i), Blocks.SAND);
+    }
+
+    private static void strikeVein(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        StrikeRule rule = strikeRule();
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(1, 2, 1), FulgurumBlocks.CATCHER_SPIRE.get());
+        CatcherSpireBlockEntity spire = helper.getBlockEntity(new BlockPos(1, 2, 1), CatcherSpireBlockEntity.class);
+        BlockPos column = new BlockPos(5, 2, 5);
+        sandColumn(helper, column, 6);
+        BlockPos top = helper.absolutePos(column.above(6));
+        check(helper, StrikeHandler.strike(level, top, rule), "strike did not apply");
+        int veins = 0;
+        for (int i = 0; i < 6; i++) {
+            if (helper.getBlockState(column.above(i)).is(FulgurumBlocks.FULGURITE_BLOCK.get())) veins++;
+        }
+        check(helper, veins >= rule.minDepth() && veins <= rule.maxDepth(), "vein length was " + veins);
+        check(helper, helper.getBlockState(column.above(5)).is(FulgurumBlocks.FULGURITE_BLOCK.get()), "vein did not start at the surface");
+        check(helper, spire.storedCount() == 1 && Identifier.parse(rule.reaction()).equals(spire.storedReaction()),
+            "spire holds " + spire.storedCount() + " of " + spire.storedReaction());
+        helper.succeed();
+    }
+
+    private static void strikeNeedsSpire(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        StrikeRule rule = strikeRule();
+        BlockPos column = new BlockPos(5, 2, 5);
+        sandColumn(helper, column, 6);
+        BlockPos top = helper.absolutePos(column.above(6));
+        check(helper, !StrikeHandler.strike(level, top, rule), "a strike with no spire applied");
+        check(helper, helper.getBlockState(column.above(5)).is(Blocks.SAND), "sand changed with no spire");
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(1, 2, 1), FulgurumBlocks.CATCHER_SPIRE.get());
+        for (int i = 0; i < 6; i++) helper.setBlock(column.above(i), Blocks.COBBLESTONE);
+        check(helper, !StrikeHandler.strike(level, top, rule), "a strike on non-strike ground applied");
+        helper.succeed();
+    }
+
+    private static void strikeBasinBonus(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        StrikeRule rule = strikeRule();
+        helper.setBlock(new BlockPos(1, 1, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(1, 2, 1), FulgurumBlocks.CATCHER_SPIRE.get());
+        CatcherSpireBlockEntity spire = helper.getBlockEntity(new BlockPos(1, 2, 1), CatcherSpireBlockEntity.class);
+        BlockPos column = new BlockPos(5, 2, 5);
+        sandColumn(helper, column, 6);
+        helper.setBlock(new BlockPos(3, 1, 5), Blocks.STONE);
+        helper.setBlock(new BlockPos(3, 2, 5), FulgurumBlocks.REACTION_BASIN.get());
+        ReactionBasinBlockEntity basin = helper.getBlockEntity(new BlockPos(3, 2, 5), ReactionBasinBlockEntity.class);
+        basin.prime(WATER, 2);
+        BlockPos top = helper.absolutePos(column.above(6));
+        check(helper, StrikeHandler.strike(level, top, rule), "strike did not apply");
+        check(helper, basin.charges() == 1, "basin charges after a strike: " + basin.charges());
+        check(helper, spire.storedCount() == 2, "spire held " + spire.storedCount() + " shards after strike and basin bonus");
+        helper.succeed();
+    }
+
+    private static void cairnChain(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos a = helper.absolutePos(new BlockPos(0, 2, 0));
+        BlockPos b = a.offset(12, 0, 0);
+        BlockPos c = a.offset(24, 0, 0);
+        for (BlockPos p : List.of(a, b, c)) {
+            level.setBlock(p.below(), Blocks.STONE.defaultBlockState(), 3);
+            level.setBlock(p, FulgurumBlocks.WARDING_CAIRN.get().defaultBlockState(), 3);
+        }
+        ((WardingCairnBlockEntity) level.getBlockEntity(a)).socketCrystal(OVERLOAD, false);
+        BlockPos near = c.offset(3, 0, 0);
+        BlockPos far = c.offset(16, 0, 0);
+        check(helper, WardingCairnBlockEntity.findCovering(level, a.offset(2, 0, 0), OVERLOAD) != null, "a cairn missed its own radius");
+        WardingCairnBlockEntity found = WardingCairnBlockEntity.findCovering(level, near, OVERLOAD);
+        check(helper, found != null && found.getBlockPos().equals(a), "the chain did not reach the socketed cairn");
+        check(helper, WardingCairnBlockEntity.findCovering(level, far, OVERLOAD) == null, "a spot beyond the relay radius was covered");
+        check(helper, WardingCairnBlockEntity.findCovering(level, near, MELT) == null, "a chain covered a reaction that is not socketed");
+        level.setBlock(b, Blocks.AIR.defaultBlockState(), 3);
+        check(helper, WardingCairnBlockEntity.findCovering(level, near, OVERLOAD) == null, "a broken chain still covered");
+        level.setBlock(a, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(c, Blocks.AIR.defaultBlockState(), 3);
+        helper.succeed();
+    }
+
+    private static void reactionArrow(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ItemStack arrowStack = FulgurumItems.createArrow(OVERLOAD, 1);
+        check(helper, arrowStack.has(net.minecraft.core.component.DataComponents.POTION_CONTENTS), "the arrow has no tint");
+        ReactionEntry entry = FulgurumTables.reaction(OVERLOAD);
+        check(helper, entry != null, "overload missing from the reaction table");
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
+        Arrow arrow = new Arrow(level, zombie.getX(), zombie.getY() + 1, zombie.getZ(), arrowStack, null);
+        int[] reacted = new int[1];
+        Consumer<ElementEvents.Reaction> listener = e -> {
+            if (OVERLOAD.equals(e.getId())) reacted[0]++;
+        };
+        NeoForge.EVENT_BUS.addListener(listener);
+        try {
+            ReactionArrowHandler.apply(level, arrow, zombie, entry);
+        } finally {
+            NeoForge.EVENT_BUS.unregister(listener);
+        }
+        check(helper, zombie.getHealth() < zombie.getMaxHealth(), "the arrow did no damage");
+        check(helper, reacted[0] >= 1, "the arrow did not set off overload");
         helper.succeed();
     }
 
@@ -456,7 +587,7 @@ public final class FulgurumGameTests {
         ItemStack prism = new ItemStack(FulgurumItems.REACTION_PRISM.get());
         prism.set(FulgurumComponents.REACTION_ID.get(), OVERLOAD);
         check(helper, Slots.tryEquip(player, "necklace", prism).isPresent(), "prism would not go in the necklace slot");
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
         DamageSource src = SharedDamage.source(level, SharedDamage.ELECTRIC, player);
         near(helper, postReaction(helper, zombie, src, 10.0F), 11.5, "prism multiplier");
         player.discard();
@@ -471,7 +602,7 @@ public final class FulgurumGameTests {
         ElementRef fire = ElementRef.parse(FIRE);
         ElementAuras.apply(player, fire, new ElementAuras.AuraDef(Optional.of(fire), 1.0F, 200, 0.0F, 3, 0.0F), null);
         check(helper, !ElementAuras.get(player).isEmpty(), "player has no aura to ground");
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
         float before = zombie.getHealth();
         DamageSource hit = level.damageSources().mobAttack(zombie);
         LivingIncomingDamageEvent event = new LivingIncomingDamageEvent(player, new DamageContainer(hit, 10.0F));
@@ -561,5 +692,75 @@ public final class FulgurumGameTests {
             check(helper, OVERLOAD.equals(FulgurumItems.reactionId(core)), "core lost its reaction id: " + FulgurumItems.reactionId(core));
             check(helper, Boolean.TRUE.equals(core.get(FulgurumComponents.TEMPERED.get())), "core is not tempered");
         });
+    }
+
+    // --- resonance (the GameTest pack adds a rule for Glowing and a named bell; Campanile's own rule stays inert) ---
+
+    private static void discordantCaptureBonus(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        long campanileRules = FulgurumTables.RESONANCES.entries().values().stream()
+            .filter(r -> r.effect().map(id -> id.getNamespace().equals("campanile")).orElse(false)).count();
+        boolean campanile = net.neoforged.fml.ModList.get().isLoaded("campanile");
+        check(helper, campanile || campanileRules == 0, "Campanile rule loaded with Campanile absent");
+
+        BlockPos spireRel = new BlockPos(1, 2, 1);
+        helper.setBlock(spireRel.below(), Blocks.STONE);
+        helper.setBlock(spireRel, FulgurumBlocks.CATCHER_SPIRE.get());
+        CatcherSpireBlockEntity spire = helper.getBlockEntity(spireRel, CatcherSpireBlockEntity.class);
+
+        Zombie plain = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
+        applyAura(plain, FIRE);
+        FVanilla.hurt(plain, SharedDamage.source(level, SharedDamage.ELECTRIC), 2.0F);
+        check(helper, spire.storedCount() == 1, "plain mob gave " + spire.storedCount() + " shards, expected 1");
+        plain.discard();
+
+        Zombie marked = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
+        marked.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200));
+        check(helper, FulgurumTables.resonancesOn(marked).size() == 1, "glowing mob matched " + FulgurumTables.resonancesOn(marked));
+        applyAura(marked, FIRE);
+        FVanilla.hurt(marked, SharedDamage.source(level, SharedDamage.ELECTRIC), 2.0F);
+        check(helper, spire.storedCount() == 3, "marked mob left the spire at " + spire.storedCount() + " shards, expected 3");
+        check(helper, OVERLOAD.equals(spire.storedReaction()), "spire stored " + spire.storedReaction());
+        marked.discard();
+        helper.succeed();
+    }
+
+    private static void spireBellEcho(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos spireRel = new BlockPos(1, 2, 1);
+        helper.setBlock(spireRel.below(), Blocks.STONE);
+        helper.setBlock(spireRel, FulgurumBlocks.CATCHER_SPIRE.get());
+        CatcherSpireBlockEntity spire = helper.getBlockEntity(spireRel, CatcherSpireBlockEntity.class);
+        BlockPos spireAbs = helper.absolutePos(spireRel);
+
+        ServerPlayer player = testPlayer(helper);
+        player.setShiftKeyDown(true);
+        ItemStack bell = new ItemStack(Items.BELL);
+        check(helper, com.oculifelis.fulgurum.mechanic.ResonanceEcho.bellFor(player, bell).isEmpty(),
+            "a bell without the required component counted");
+        bell.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Tuned"));
+        var rule = com.oculifelis.fulgurum.mechanic.ResonanceEcho.bellFor(player, bell);
+        check(helper, rule.isPresent(), "named bell did not count as a resonance bell");
+        player.setItemInHand(InteractionHand.MAIN_HAND, bell);
+
+        Zombie near = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 1));
+        Zombie far = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(9, 2, 1));
+        check(helper, com.oculifelis.fulgurum.mechanic.ResonanceEcho.ring(level, spireAbs, player, bell, rule.get(), spire) == -1,
+            "an empty spire rang");
+
+        spire.tryCapture(OVERLOAD, 3);
+        int hit = com.oculifelis.fulgurum.mechanic.ResonanceEcho.ring(level, spireAbs, player, bell, rule.get(), spire);
+        check(helper, hit == 1, "echo reached " + hit + " mobs, expected 1");
+        ElementRef fire = ElementRef.parse(FIRE);
+        check(helper, ElementAuras.find(near, fire) != null, "near mob has no fire aura: " + ElementAuras.get(near));
+        check(helper, ElementAuras.find(far, fire) == null, "far mob took the aura");
+        check(helper, spire.storedCount() == 3, "echo spent shards, " + spire.storedCount() + " left");
+        check(helper, player.getCooldowns().isOnCooldown(bell), "bell is not on cooldown");
+        check(helper, com.oculifelis.fulgurum.mechanic.ResonanceEcho.ring(level, spireAbs, player, bell, rule.get(), spire) == -1,
+            "bell rang again during its cooldown");
+        near.discard();
+        far.discard();
+        player.discard();
+        helper.succeed();
     }
 }

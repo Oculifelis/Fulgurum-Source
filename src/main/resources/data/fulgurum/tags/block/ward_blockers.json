@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "fulgurum:salt_glazed_brick",
+    "fulgurum:salt_glazed_slab",
+    "fulgurum:salt_glazed_wall",
+    {
+      "id": "lararium:isolation_stud",
+      "required": false
+    }
+  ]
+}

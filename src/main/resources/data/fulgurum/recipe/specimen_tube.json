@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "V V",
+    " V "
+  ],
+  "key": {
+    "C": "minecraft:copper_nugget",
+    "V": "fulgurum:fused_glass_phial"
+  },
+  "result": {
+    "id": "fulgurum:specimen_tube",
+    "count": 3
+  }
+}

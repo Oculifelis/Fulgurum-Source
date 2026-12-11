@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ink_sac",
+    "minecraft:glow_ink_sac",
+    {
+      "id": "perigee:new_moon_ink",
+      "required": false
+    }
+  ]
+}

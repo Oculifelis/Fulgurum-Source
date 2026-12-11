@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/breather_siphon"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/breather_siphon"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/breather_siphon"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/breather_siphon"
+    }
+  }
+}

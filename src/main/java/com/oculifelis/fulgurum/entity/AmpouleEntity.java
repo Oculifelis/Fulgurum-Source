@@ -8,6 +8,10 @@ import com.fundamentum.unlock.Unlocks;
 import com.oculifelis.fulgurum.Fulgurum;
 import com.oculifelis.fulgurum.data.AmpouleEntry;
 import com.oculifelis.fulgurum.data.FulgurumTables;
+import com.oculifelis.fulgurum.data.Rules;
+import com.fundamentum.element.ElementAuras;
+import com.fundamentum.element.ElementReactions;
+import com.fundamentum.element.ElementRef;
 import com.oculifelis.fulgurum.registry.FulgurumComponents;
 import com.oculifelis.fulgurum.registry.FulgurumItems;
 import com.oculifelis.fulgurum.world.ReactionBasinBlockEntity;
@@ -32,6 +36,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A thrown Elemental Ampoule or Reaction Phial. Both break on the first hit (entity or block, see Fundamentum's
@@ -44,6 +49,8 @@ public class AmpouleEntity extends ThrownWeapon {
     private static final Identifier SOUL_REND = Identifier.fromNamespaceAndPath("fundamentum", "soul_rend");
 
     private boolean splashed;
+    /** Set by a dispenser: its flight uses default stats, so the ampoule breaks on any hit by itself. */
+    public boolean dispensed;
 
     public AmpouleEntity(EntityType<? extends AmpouleEntity> type, Level level) {
         super(type, level);
@@ -60,7 +67,9 @@ public class AmpouleEntity extends ThrownWeapon {
         if (this.splashed) return;
         this.splashed = true;
         ItemStack stack = getItem();
-        if (stack.is(FulgurumItems.REACTION_PHIAL.get())) {
+        if (stack.is(com.oculifelis.fulgurum.content.FulgurumContent.VITRIFIED_AMPOULE.get())) {
+            splashPrimer(level, stack);
+        } else if (stack.is(FulgurumItems.REACTION_PHIAL.get())) {
             splashPhial(level, stack.get(FulgurumComponents.REACTION_ID.get()));
         } else {
             AmpouleEntry entry = FulgurumTables.ampoule(stack.get(FulgurumComponents.ELEMENT_ID.get()));
@@ -95,6 +104,70 @@ public class AmpouleEntity extends ThrownWeapon {
         level.playSound(null, blockPosition(), SoundEvents.SPLASH_POTION_BREAK, SoundSource.NEUTRAL, 0.8F, 0.9F);
     }
 
+
+    @Override
+    protected void onHitEntity(net.minecraft.world.phys.EntityHitResult hit) {
+        if (this.dispensed && level() instanceof ServerLevel server) {
+            breakApart(server);
+            return;
+        }
+        super.onHitEntity(hit);
+    }
+
+    @Override
+    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult hit) {
+        if (this.dispensed && level() instanceof ServerLevel server) {
+            breakApart(server);
+            return;
+        }
+        super.onHitBlock(hit);
+    }
+
+    /**
+     * Vitrified Ampoule splash (week 07): puts the first element of the carried reaction on every mob in reach as an aura,
+     * with no damage. A mob that already holds an aura this element reacts with takes a small hit of the element instead,
+     * so the reaction fires and a Catcher Spire nearby can capture it. Allies and, with PvP off, players are skipped.
+     */
+    public void splashPrimer(ServerLevel level, ItemStack stack) {
+        AmpouleEntry entry = com.oculifelis.fulgurum.content.VitrifiedAmpouleItem.element(stack);
+        if (entry == null) return;
+        Rules rules = Rules.AMPOULE_RULES;
+        ElementRef ref = ElementRef.parse(entry.element());
+        ResourceKey<DamageType> type = ResourceKey.create(Registries.DAMAGE_TYPE, entry.damageType());
+        Entity owner = getOwner();
+        DamageSource source = SharedDamage.source(level, type, this, owner);
+        double radius = rules.d("splash_radius", 2.5);
+        int duration = rules.i("aura_duration_ticks", 100);
+        float trigger = (float) rules.d("reaction_trigger_damage", 1.0);
+        float direct = (float) rules.d("direct_damage", 0.0);
+        boolean react = rules.b("triggers_catcher_spire", true);
+        boolean pvp = level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.PVP);
+        for (LivingEntity target : targets(level, radius)) {
+            if (owner != null && owner.isAlliedTo(target)) continue;
+            if (!pvp && owner instanceof net.minecraft.world.entity.player.Player
+                && target instanceof net.minecraft.world.entity.player.Player) continue;
+            if (react && trigger > 0 && reacts(target, source)) {
+                target.hurtServer(level, source, trigger);
+            } else {
+                ElementAuras.apply(target, ref, new ElementAuras.AuraDef(java.util.Optional.of(ref), 1.0F, duration, 0.0F, 1, 0.0F), null);
+            }
+            if (direct > 0) target.hurtServer(level, source, direct);
+        }
+        level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(entry.color(), 1.2F),
+            getX(), getY(), getZ(), 24, radius * 0.3, 0.2, radius * 0.3, 0.05);
+        level.playSound(null, blockPosition(), SoundEvents.SPLASH_POTION_BREAK, SoundSource.NEUTRAL, 0.8F, 0.8F);
+        primeBasin(level, entry.element());
+    }
+
+    /** True when an element hit from {@code source} would set off a reaction with an aura the target already holds. */
+    private static boolean reacts(LivingEntity target, DamageSource source) {
+        for (var e : ElementReactions.all()) {
+            ElementReactions.Reaction r = e.getValue();
+            if (ElementRef.any(r.trigger(), source) && ElementAuras.find(target, r.aura()) != null) return true;
+        }
+        return false;
+    }
+
     private java.util.List<LivingEntity> targets(ServerLevel level, double radius) {
         AABB box = getBoundingBox().inflate(radius);
         double r2 = radius * radius;
@@ -111,7 +184,7 @@ public class AmpouleEntity extends ThrownWeapon {
         double bestDist = 1.6 * 1.6;
         for (BlockPos p : BlockPos.betweenClosed(here.offset(-1, -1, -1), here.offset(1, 1, 1))) {
             if (level.getBlockEntity(p) instanceof ReactionBasinBlockEntity basin) {
-                double d = p.getCenter().distanceToSqr(position());
+                double d = Vec3.atCenterOf(p).distanceToSqr(position());
                 if (d <= bestDist) {
                     bestDist = d;
                     best = basin;

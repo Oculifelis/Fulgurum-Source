@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fulgurum:calcined_saltstone_bricks",
+      "required": false
+    },
+    {
+      "id": "fulgurum:vitrified_basalt_pillar",
+      "required": false
+    }
+  ]
+}

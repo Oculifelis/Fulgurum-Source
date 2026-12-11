@@ -27,6 +27,7 @@ public final class FulgurumEntities {
         // Base stats; data/fulgurum/fundamentum/thrown/*.json can change them.
         ThrownWeapons.register(Fulgurum.id("elemental_ampoule"), stats(1.35, 1.5));
         ThrownWeapons.register(Fulgurum.id("reaction_phial"), stats(1.4, 2.0));
+        ThrownWeapons.register(Fulgurum.id("vitrified_ampoule"), stats(1.35, 0.0));
     }
 
     private static ThrownStats stats(double speed, double damage) {

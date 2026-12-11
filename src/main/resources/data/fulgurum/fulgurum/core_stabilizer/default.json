@@ -1,0 +1,9 @@
+{
+  "dry_decay_reduction": 0.5,
+  "water_cooled_decay_reduction": 0.55,
+  "perigee_brine_decay_reduction": 0.65,
+  "tank_capacity_mb": 1000,
+  "water_bucket_mb": 1000,
+  "brine_item_mb": 250,
+  "brine_sip_interval_ticks": 120
+}

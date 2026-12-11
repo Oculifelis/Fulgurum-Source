@@ -49,6 +49,7 @@ public class FulgurumJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(CairnDataProvider.INSTANCE, WardingCairnBlockEntity.class);
         registration.registerBlockDataProvider(AccentDataProvider.INSTANCE, ReactionAccentBlockEntity.class);
         registration.registerEntityDataProvider(AssayDataProvider.INSTANCE, LivingEntity.class);
+        registration.registerBlockDataProvider(InfoDataProvider.INSTANCE, net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     @Override
@@ -59,6 +60,112 @@ public class FulgurumJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(AccentClientProvider.INSTANCE, ReactionAccentBlock.class);
         registration.registerBlockComponent(PedestalClientProvider.INSTANCE, ReactionPedestalBlock.class);
         registration.registerEntityComponent(AssayClientProvider.INSTANCE, LivingEntity.class);
+        registration.registerBlockComponent(InfoClientProvider.INSTANCE, net.minecraft.world.level.block.Block.class);
+        registration.registerBlockComponent(GlazeClientProvider.INSTANCE, net.minecraft.world.level.block.Block.class);
+        registration.registerBlockComponent(TileClientProvider.INSTANCE, net.minecraft.world.level.block.Block.class);
+    }
+
+    public static final Identifier INFO_UID = Fulgurum.id("info");
+    public static final Identifier GLAZE_UID = Fulgurum.id("ward_blocker");
+
+    /** A ward blocker within 12 blocks of a Warding Cairn holding a rule shows that it stops cairn fields. */
+    private enum GlazeClientProvider implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            if (!com.oculifelis.fulgurum.content.WardGlaze.isBlocker(accessor.getBlockState())) return;
+            net.minecraft.core.BlockPos pos = accessor.getPosition();
+            net.minecraft.world.level.Level level = accessor.getLevel();
+            for (int cx = (pos.getX() - 12) >> 4; cx <= (pos.getX() + 12) >> 4; cx++) {
+                for (int cz = (pos.getZ() - 12) >> 4; cz <= (pos.getZ() + 12) >> 4; cz++) {
+                    if (!level.hasChunk(cx, cz)) continue;
+                    for (net.minecraft.world.level.block.entity.BlockEntity be : level.getChunk(cx, cz).getBlockEntities().values()) {
+                        if (be instanceof WardingCairnBlockEntity cairn && cairn.reactionId() != null
+                            && cairn.getBlockPos().distSqr(pos) <= 144) {
+                            tooltip.add(Component.translatable("jade.fulgurum.blocks_cairn_fields").withStyle(ChatFormatting.AQUA));
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
+        @Override
+        public Identifier getUid() {
+            return GLAZE_UID;
+        }
+    }
+
+    public static final Identifier TILE_UID = Fulgurum.id("conductive_tile");
+
+    /** A Conductive Tile shows the spire or stake its run leads to (week 18). */
+    private enum TileClientProvider implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            if (!accessor.getBlockState().is(com.oculifelis.fulgurum.content.FulgurumContent.CONDUCTIVE_TILE.get())) return;
+            var level = accessor.getLevel();
+            var pos = accessor.getPosition();
+            var r = com.oculifelis.fulgurum.content.ConductiveFloor.routeFrom(level, pos,
+                be -> be instanceof CatcherSpireBlockEntity || be instanceof com.oculifelis.fulgurum.content.GroundStakeBlockEntity);
+            if (r == null) {
+                tooltip.add(Component.translatable("jade.fulgurum.tile_unconnected").withStyle(ChatFormatting.GRAY));
+                return;
+            }
+            long dist = Math.round(Math.sqrt(r.endpoint().distSqr(pos)));
+            String key = level.getBlockEntity(r.endpoint()) instanceof CatcherSpireBlockEntity
+                ? "jade.fulgurum.tile_spire" : "jade.fulgurum.tile_stake";
+            tooltip.add(Component.translatable(key, dist).withStyle(ChatFormatting.AQUA));
+        }
+
+        @Override
+        public Identifier getUid() {
+            return TILE_UID;
+        }
+    }
+
+    /** Lines from any Fulgurum block entity that implements {@link com.oculifelis.fulgurum.world.JadeInfo}. */
+    private enum InfoDataProvider implements StreamServerDataProvider<BlockAccessor, List<Component>> {
+        INSTANCE;
+
+        @Override
+        public boolean shouldRequestData(BlockAccessor accessor) {
+            return accessor.getBlockEntity() instanceof com.oculifelis.fulgurum.world.JadeInfo;
+        }
+
+        @Override
+        public List<Component> streamData(BlockAccessor accessor) {
+            List<Component> out = new java.util.ArrayList<>();
+            if (accessor.getBlockEntity() instanceof com.oculifelis.fulgurum.world.JadeInfo info) info.jadeLines(out::add);
+            return out;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, List<Component>> streamCodec() {
+            return net.minecraft.network.chat.ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list());
+        }
+
+        @Override
+        public Identifier getUid() {
+            return INFO_UID;
+        }
+    }
+
+    private enum InfoClientProvider implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            if (!(accessor.getBlockEntity() instanceof com.oculifelis.fulgurum.world.JadeInfo)) return;
+            InfoDataProvider.INSTANCE.decodeFromData(accessor).ifPresent(lines -> lines.forEach(tooltip::add));
+        }
+
+        @Override
+        public Identifier getUid() {
+            return INFO_UID;
+        }
     }
 
     public record SpireData(String reaction, int count, int radius) {

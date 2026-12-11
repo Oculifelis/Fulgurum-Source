@@ -1,0 +1,7 @@
+{
+  "instrument_slots": 3,
+  "specimen_slots": 6,
+  "auto_collect_picked_shards": true,
+  "allow_seated_fieldbook_discovery": true,
+  "forbid_nested_kits": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "FCF",
+    " C "
+  ],
+  "key": {
+    "F": "fulgurum:fulgurite_block",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "fulgurum:arc_fork",
+    "count": 1
+  }
+}

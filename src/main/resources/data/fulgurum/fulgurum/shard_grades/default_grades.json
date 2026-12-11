@@ -1,0 +1,11 @@
+{
+  "storm_pure_bonus": 0.35,
+  "grades": [
+    {"id": "clouded", "cairn_duration_multiplier": 0.75, "salt_yield": 1, "purity": 35, "core_stability": 80,
+     "base_weights": {"rod_catch": 0.35, "catcher_spire": 0.25, "basin_reagent": 0.45, "basin_weather": 0.20}},
+    {"id": "flawed", "cairn_duration_multiplier": 1.0, "salt_yield": 2, "purity": 60, "core_stability": 100,
+     "base_weights": {"rod_catch": 0.50, "catcher_spire": 0.50, "basin_reagent": 0.45, "basin_weather": 0.50}},
+    {"id": "pure", "cairn_duration_multiplier": 1.5, "salt_yield": 3, "purity": 90, "core_stability": 125,
+     "base_weights": {"rod_catch": 0.15, "catcher_spire": 0.25, "basin_reagent": 0.10, "basin_weather": 0.30}}
+  ]
+}

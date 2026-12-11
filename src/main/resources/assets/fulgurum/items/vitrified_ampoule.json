@@ -1,0 +1,17 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fulgurum:item/vitrified_ampoule",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      },
+      {
+        "type": "fulgurum:reaction",
+        "secondary": false,
+        "default": 14084341
+      }
+    ]
+  }
+}

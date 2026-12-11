@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tempestas"
+    }
+  ],
+  "items": [
+    "tempestas:rime_salt"
+  ],
+  "element": "#fundamentum:element/ice",
+  "charges": 2
+}

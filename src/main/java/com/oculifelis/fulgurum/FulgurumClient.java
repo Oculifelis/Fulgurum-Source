@@ -21,6 +21,12 @@ public final class FulgurumClient {
         modBus.addListener(FulgurumClient::itemTints);
         modBus.addListener(FulgurumClient::blockTints);
         modBus.addListener(FulgurumClient::renderers);
+        modBus.addListener(FulgurumClient::layers);
+    }
+
+    private static void layers(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR, Fulgurum.id("assaying_monocle"),
+            com.oculifelis.fulgurum.client.MonocleOverlay::render);
     }
 
     private static void itemTints(RegisterColorHandlersEvent.ItemTintSources event) {
@@ -32,6 +38,8 @@ public final class FulgurumClient {
         event.registerEntityRenderer(FulgurumEntities.AMPOULE.get(), ctx -> new ThrownWeaponRenderer<>(ctx, "tumble", 36F));
         event.registerBlockEntityRenderer(com.oculifelis.fulgurum.registry.FulgurumBlockEntities.REACTION_PEDESTAL.get(),
             com.oculifelis.fulgurum.client.PedestalRenderer::new);
+        event.registerBlockEntityRenderer(com.oculifelis.fulgurum.content.FulgurumContent.GRADE_TRAY_BE.get(),
+            com.oculifelis.fulgurum.client.GradeTrayRenderer::new);
     }
 
     private static void blockTints(RegisterColorHandlersEvent.BlockTintSources event) {

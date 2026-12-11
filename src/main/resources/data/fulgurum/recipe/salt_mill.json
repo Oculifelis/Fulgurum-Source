@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "VSV",
+    "BBB"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "V": "fulgurum:vitrified_glass",
+    "S": "fulgurum:calcined_saltstone",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:salt_mill",
+    "count": 1
+  }
+}

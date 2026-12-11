@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CBC",
+    "BVB",
+    "OOO"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "fulgurum:vitrified_basalt",
+    "V": "fulgurum:vitrified_glass",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "fulgurum:basalt_pedestal",
+    "count": 1
+  }
+}

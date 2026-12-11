@@ -14,6 +14,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class ChunkBlockIndex {
     public static final ChunkBlockIndex SPIRES = new ChunkBlockIndex();
     public static final ChunkBlockIndex CAIRNS = new ChunkBlockIndex();
+    public static final ChunkBlockIndex STAKES = new ChunkBlockIndex();
+    public static final ChunkBlockIndex LINK_CAPS = new ChunkBlockIndex();
+    public static final ChunkBlockIndex PRISMS = new ChunkBlockIndex();
+    public static final ChunkBlockIndex CATCHERS = new ChunkBlockIndex();
+    public static final ChunkBlockIndex TRIADS = new ChunkBlockIndex();
 
     private final Map<ResourceKey<Level>, Map<Long, Set<BlockPos>>> byDimension = new ConcurrentHashMap<>();
 
@@ -21,6 +26,11 @@ public final class ChunkBlockIndex {
         FLife.serverStopped(server -> {
             SPIRES.clear();
             CAIRNS.clear();
+            STAKES.clear();
+            LINK_CAPS.clear();
+            PRISMS.clear();
+            CATCHERS.clear();
+            TRIADS.clear();
         });
     }
 
