@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/signal_prism"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/signal_prism"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/signal_prism"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/signal_prism"
+    }
+  }
+}

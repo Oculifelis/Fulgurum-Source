@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "GGG",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:wooden_slabs",
+    "G": "fulgurum:fused_glass_phial"
+  },
+  "result": {
+    "id": "fulgurum:spice_rack",
+    "count": 1
+  }
+}

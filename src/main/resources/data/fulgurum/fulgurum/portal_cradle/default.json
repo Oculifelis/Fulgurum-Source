@@ -1,0 +1,10 @@
+{
+  "max_shards_per_cradle": 4,
+  "cradle_item_lifespan_ticks": 36000,
+  "anchor_capture_radius": 6.0,
+  "anchor_scan_interval_ticks": 10,
+  "valid_tempering_dimensions": [
+    "minecraft:the_nether",
+    "minecraft:the_end"
+  ]
+}

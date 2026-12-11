@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/grade_tray"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/grade_tray"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/grade_tray"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/grade_tray"
+    }
+  }
+}

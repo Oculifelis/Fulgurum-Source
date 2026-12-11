@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "perigee:silver_plumb",
+      "required": false
+    },
+    {
+      "id": "perigee:moon_card",
+      "required": false
+    }
+  ]
+}

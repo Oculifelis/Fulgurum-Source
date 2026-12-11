@@ -1,0 +1,5 @@
+{
+  "blocker_tag": "fulgurum:ward_blockers",
+  "check_corridor_lenses": true,
+  "check_spherical_cairns": true
+}

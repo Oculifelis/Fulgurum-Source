@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/crystal_striker_plate"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/crystal_striker_plate"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/crystal_striker_plate"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/crystal_striker_plate"
+    }
+  }
+}

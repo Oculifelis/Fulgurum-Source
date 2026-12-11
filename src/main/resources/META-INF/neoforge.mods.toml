@@ -27,7 +27,7 @@ Fulgurum captures the physical remnants of elemental reactions as crystal shards
 [[dependencies.fulgurum]]
     modId="fundamentum"
     type="required"
-    versionRange="[2.0.0,)"
+    versionRange="[2.3.0,)"
     ordering="NONE"
     side="BOTH"
 

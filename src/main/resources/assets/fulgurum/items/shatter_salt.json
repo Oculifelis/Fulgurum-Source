@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fulgurum:item/shatter_salt",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      },
+      {
+        "type": "fulgurum:reaction",
+        "default": 14084341
+      }
+    ]
+  }
+}

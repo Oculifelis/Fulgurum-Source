@@ -47,7 +47,7 @@ public final class FulgurumItems {
 
     public static final DeferredHolder<Item, Item> FULGURITE_ROD = register(
         "fulgurite_rod",
-        Item::new,
+        com.oculifelis.fulgurum.content.FulguriteRodItem::new,
         () -> new Item.Properties().stacksTo(1)
     );
 
@@ -88,6 +88,12 @@ public final class FulgurumItems {
         () -> new Item.Properties().stacksTo(16)
     );
 
+    public static final DeferredHolder<Item, ReactionArrowItem> REACTION_ARROW = register(
+        "reaction_arrow",
+        ReactionArrowItem::new,
+        () -> new Item.Properties()
+    );
+
     public static final DeferredHolder<Item, Item> REFRACTION_MONOCLE = register(
         "refraction_monocle",
         Item::new,
@@ -114,7 +120,12 @@ public final class FulgurumItems {
                     output.accept(createSalt(entry.reaction(), 1));
                     output.accept(createCore(entry.reaction(), 1));
                     output.accept(createPhial(entry.reaction(), 1));
+                    output.accept(createArrow(entry.reaction(), 1));
+                    ItemStack vitrified = new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.VITRIFIED_AMPOULE.get());
+                    vitrified.set(FulgurumComponents.REACTION_ID.get(), entry.reaction());
+                    output.accept(vitrified);
                 }
+                FulgurumAdditions.fillTab(output);
                 for (DeferredHolder<Item, BlockItem> blockItem : FulgurumBlocks.blockItems()) {
                     output.accept(new ItemStack(blockItem.get()));
                 }
@@ -157,6 +168,13 @@ public final class FulgurumItems {
     public static ItemStack createPhial(Identifier reactionId, int count) {
         ItemStack stack = new ItemStack(REACTION_PHIAL.get(), count);
         stack.set(FulgurumComponents.REACTION_ID.get(), reactionId);
+        return stack;
+    }
+
+    public static ItemStack createArrow(Identifier reactionId, int count) {
+        ItemStack stack = new ItemStack(REACTION_ARROW.get(), count);
+        stack.set(FulgurumComponents.REACTION_ID.get(), reactionId);
+        ReactionArrowItem.tint(stack);
         return stack;
     }
 

@@ -41,11 +41,26 @@ public final class BlockInteractionHandler {
         BlockEntity be = level.getBlockEntity(pos);
         if (be == null) return;
 
+        if (held.is(com.oculifelis.fulgurum.content.FulgurumContent.CRYSTAL_LOUPE.get())) {
+            if (level.isClientSide() || com.oculifelis.fulgurum.content.CrystalLoupeItem.inspect(be, player)) {
+                cancelSuccess(event);
+            }
+            return;
+        }
+
         if (be instanceof CatcherSpireBlockEntity spire) {
+            var bellRule = com.oculifelis.fulgurum.mechanic.ResonanceEcho.bellFor(player, held);
+            if (bellRule.isPresent()) {
+                if (level instanceof net.minecraft.server.level.ServerLevel server) {
+                    com.oculifelis.fulgurum.mechanic.ResonanceEcho.ring(server, pos, player, held, bellRule.get(), spire);
+                }
+                cancelSuccess(event);
+                return;
+            }
             if (!level.isClientSide()) {
-                ItemStack extracted = spire.extractAll();
+                java.util.List<ItemStack> extracted = spire.extractAll();
                 if (!extracted.isEmpty()) {
-                    giveOrDrop(player, extracted);
+                    for (ItemStack s : extracted) giveOrDrop(player, s);
                     level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.2F);
                 } else {
                     player.sendOverlayMessage(Component.translatable("message.fulgurum.spire_empty"));
@@ -53,6 +68,15 @@ public final class BlockInteractionHandler {
             }
             cancelSuccess(event);
             return;
+        }
+
+        if (held.is(com.oculifelis.fulgurum.content.FulgurumContent.ARC_FORK.get())) {
+            Identifier forkReaction = be instanceof WardingCairnBlockEntity c ? c.reactionId()
+                : be instanceof ReactionBasinBlockEntity b && b.hasHeldItem() ? FulgurumItems.reactionId(b.heldItem()) : null;
+            if (com.oculifelis.fulgurum.content.ArcForkItem.useOnReaction(level, player, held, forkReaction)) {
+                cancelSuccess(event);
+                return;
+            }
         }
 
         if (be instanceof ReactionBasinBlockEntity basin) {
@@ -63,7 +87,7 @@ public final class BlockInteractionHandler {
         }
 
         if (be instanceof WardingCairnBlockEntity cairn) {
-            if (handleCairn(level, pos, player, held, cairn)) {
+            if (handleCairn(level, pos, player, held, cairn, event.getFace())) {
                 cancelSuccess(event);
             }
             return;
@@ -170,13 +194,35 @@ public final class BlockInteractionHandler {
         return false;
     }
 
-    private static boolean handleCairn(Level level, BlockPos pos, Player player, ItemStack held, WardingCairnBlockEntity cairn) {
+    private static boolean handleCairn(Level level, BlockPos pos, Player player, ItemStack held, WardingCairnBlockEntity cairn,
+                                       net.minecraft.core.Direction face) {
+        var lens = com.oculifelis.fulgurum.content.CairnLenses.forStack(held);
+        if (lens != null) {
+            if (!level.isClientSide()) {
+                ItemStack prev = cairn.mountLens(held.copyWithCount(1), face);
+                held.consume(1, player);
+                if (!prev.isEmpty()) giveOrDrop(player, prev);
+                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);
+                if (level instanceof net.minecraft.server.level.ServerLevel server && !cairn.hidesParticles()) {
+                    com.oculifelis.fulgurum.content.CairnLenses.outline(server, pos, cairn.lensFace(), lens, cairn.effectiveRadius());
+                }
+            }
+            return true;
+        }
+        if (held.isEmpty() && player.isShiftKeyDown() && cairn.hasLens()) {
+            if (!level.isClientSide()) {
+                giveOrDrop(player, cairn.removeLens());
+                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.7F, 1.2F);
+            }
+            return true;
+        }
         if (held.is(FulgurumItems.REACTION_SHARD.get()) || held.is(FulgurumItems.TEMPERED_CORE.get())) {
             Identifier id = FulgurumItems.reactionId(held);
             if (id == null) return false;
             if (!level.isClientSide()) {
                 boolean tempered = held.is(FulgurumItems.TEMPERED_CORE.get());
-                ItemStack prev = cairn.socketCrystal(id, tempered);
+                ItemStack prev = cairn.socketCrystal(id, tempered, com.oculifelis.fulgurum.api.ShardGradeHelper.getGrade(held));
+                cairn.setPhase(com.oculifelis.fulgurum.content.PhaseSteeping.phase(held));
                 held.consume(1, player);
                 if (!prev.isEmpty()) giveOrDrop(player, prev);
                 level.playSound(null, pos, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 0.8F, 1.2F);

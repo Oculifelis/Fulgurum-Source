@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SH"
+  ],
+  "key": {
+    "S": "fulgurum:calcined_saltstone",
+    "H": "fulgurum:hearth_shard"
+  },
+  "result": {
+    "id": "fulgurum:ember_saltstone",
+    "count": 4
+  }
+}

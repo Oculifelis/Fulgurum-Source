@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "LCL",
+    "LCL"
+  ],
+  "key": {
+    "L": "minecraft:clay_ball",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "fulgurum:insulated_wire",
+    "count": 4
+  }
+}

@@ -5,6 +5,7 @@ import com.fundamentum.port.FId;
 import com.fundamentum.unlock.Unlocks;
 import com.oculifelis.fulgurum.Fulgurum;
 import com.oculifelis.fulgurum.data.ReactionEntry;
+import com.oculifelis.fulgurum.data.ResonanceRule;
 import com.oculifelis.fulgurum.data.FulgurumTables;
 import com.oculifelis.fulgurum.registry.FulgurumItems;
 import com.oculifelis.fulgurum.world.CatcherSpireBlockEntity;
@@ -39,6 +40,13 @@ public final class ReactionCaptureHandler {
         double chance = entry != null ? entry.captureChance() : 1.0;
         chance += FulgurumTables.moonBonus(level).map(m -> m.captureChanceBonus()).orElse(0.0);
 
+        // Resonance: a mob carrying a rule's effect (Campanile's Discord by default) is easier to catch and gives more.
+        int shards = 1;
+        for (ResonanceRule rule : FulgurumTables.resonancesOn(target)) {
+            chance += rule.captureChanceBonus();
+            shards += rule.bonusShards();
+        }
+
         Entity attacker = event.getSource() != null ? event.getSource().getEntity() : null;
         if (attacker instanceof ServerPlayer sp) {
             Unlocks.grant(sp, FId.of(Fulgurum.MODID, "reaction/" + reactionId.getPath()));
@@ -48,23 +56,21 @@ public final class ReactionCaptureHandler {
             return;
         }
 
-        // First try nearby loaded Catcher Spires via bounded chunk index
-        BlockPos center = target.blockPosition();
-        List<BlockPos> spires = ChunkBlockIndex.SPIRES.findWithin(level, center, CatcherSpireBlockEntity.DEFAULT_RADIUS);
-        for (BlockPos spirePos : spires) {
-            if (level.getBlockEntity(spirePos) instanceof CatcherSpireBlockEntity spire && spire.tryCapture(reactionId)) {
-                level.playSound(null, spirePos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7F, 1.4F);
-                return;
-            }
-        }
+        // First try nearby loaded Catcher Spires, stretched by Spire Conduits and joined by Brass Link Caps
+        if (com.oculifelis.fulgurum.content.SpireExtenders.capture(level, target.blockPosition(), reactionId, shards) != null) return;
 
         // Otherwise check if the triggering player holds a Fulgurite Rod
         if (attacker instanceof ServerPlayer sp) {
-            boolean holdingRod = sp.getMainHandItem().is(FulgurumItems.FULGURITE_ROD.get())
-                || sp.getOffhandItem().is(FulgurumItems.FULGURITE_ROD.get());
-            if (holdingRod) {
-                ItemStack shard = FulgurumItems.createShard(reactionId, 1);
-                if (!sp.getInventory().add(shard)) {
+            ItemStack rod = sp.getMainHandItem().is(FulgurumItems.FULGURITE_ROD.get()) ? sp.getMainHandItem()
+                : sp.getOffhandItem().is(FulgurumItems.FULGURITE_ROD.get()) ? sp.getOffhandItem() : ItemStack.EMPTY;
+            if (!rod.isEmpty()) {
+                // A rod tuned by an Arc Fork to one of this reaction's elements leans the roll toward Pure
+                double extraPure = com.oculifelis.fulgurum.content.RodTuning.onCatch(sp, rod, reactionId, target);
+                ItemStack shard = com.oculifelis.fulgurum.api.ShardGradeHelper.setGrade(FulgurumItems.createShard(reactionId, shards),
+                    com.oculifelis.fulgurum.api.ShardGradeHelper.roll(level.getRandom(),
+                        com.oculifelis.fulgurum.api.ShardGradeHelper.ROD_CATCH, level.isThundering(), extraPure));
+                com.oculifelis.fulgurum.content.AssayersKits.absorb(sp, shard);
+                if (!shard.isEmpty() && !sp.getInventory().add(shard)) {
                     sp.drop(shard, false);
                 }
                 level.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.5F);

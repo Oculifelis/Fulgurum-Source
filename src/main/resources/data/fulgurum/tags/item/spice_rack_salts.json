@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "fulgurum:reaction_salt",
+    {
+      "id": "perigee:full_salt",
+      "required": false
+    },
+    {
+      "id": "perigee:waning_salt",
+      "required": false
+    },
+    {
+      "id": "perigee:new_salt",
+      "required": false
+    },
+    {
+      "id": "perigee:waxing_salt",
+      "required": false
+    }
+  ]
+}

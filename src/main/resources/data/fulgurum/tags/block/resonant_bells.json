@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "campanile:belfry_chime",
+      "required": false
+    },
+    {
+      "id": "campanile:oak_yoke",
+      "required": false
+    },
+    {
+      "id": "campanile:iron_bell_stand",
+      "required": false
+    },
+    {
+      "id": "campanile:carillon_frame",
+      "required": false
+    }
+  ]
+}

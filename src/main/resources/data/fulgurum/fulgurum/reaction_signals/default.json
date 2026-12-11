@@ -1,0 +1,18 @@
+{
+  "listen_radius_blocks": 8.0,
+  "filter_pulse_ticks": 40,
+  "default_unmapped_signal": 1,
+  "reaction_signal_ids": {
+    "fundamentum:vaporize": 2,
+    "fundamentum:melt": 3,
+    "fundamentum:overload": 4,
+    "fundamentum:freeze": 5,
+    "fundamentum:electrocute": 6,
+    "fundamentum:shatter": 7,
+    "fundamentum:quench": 8,
+    "fundamentum:smother": 9,
+    "fundamentum:detonate": 10,
+    "fundamentum:blight": 11,
+    "fundamentum:soul_rend": 12
+  }
+}

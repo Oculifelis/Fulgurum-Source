@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  S",
+    " S ",
+    "C  "
+  ],
+  "key": {
+    "S": "fulgurum:calcined_saltstone",
+    "C": "minecraft:copper_nugget"
+  },
+  "result": {
+    "id": "fulgurum:stone_pestle",
+    "count": 1
+  }
+}

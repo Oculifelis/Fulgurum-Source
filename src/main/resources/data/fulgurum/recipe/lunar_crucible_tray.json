@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BVB",
+    "BCB"
+  ],
+  "key": {
+    "B": "fulgurum:vitrified_basalt",
+    "V": "fulgurum:vitrified_glass",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "fulgurum:lunar_crucible_tray",
+    "count": 1
+  }
+}

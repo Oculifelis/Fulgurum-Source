@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "campanile:pitch_pipe",
+      "required": false
+    },
+    {
+      "id": "campanile:silk_tassel",
+      "required": false
+    }
+  ]
+}

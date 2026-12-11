@@ -118,7 +118,63 @@ public final class FulgurumRecipeViews {
                 recipe.text(Component.translatable("jei.fulgurum.crucible.batch", r.maxBatch()), 4);
             });
 
+        // Basalt Mortar grinds
+        ViewCategory<com.oculifelis.fulgurum.data.MortarRecipe> mortarCat = RecipeViews.category("fulgurum:mortar_grinding");
+        int morIn = mortarCat.input(14, 18);
+        int morTool = mortarCat.input(38, 18);
+        int morOut = mortarCat.output(96, 18);
+        mortarCat
+            .title(Component.translatable("jei.fulgurum.mortar_grinding"))
+            .icon(() -> new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.BASALT_MORTAR.get()))
+            .size(136, 56)
+            .arrow(64, 18, 40)
+            .catalysts(() -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.BASALT_MORTAR.get())))
+            .recipes(() -> FulgurumTables.MORTAR_GRINDING.entries().values())
+            .key(r -> "mortar_" + r.resultItem() + "_" + r.ingredient().ids())
+            .fill((r, recipe) -> {
+                List<ItemStack> inputs = new ArrayList<>();
+                for (Identifier id : r.ingredient().ids()) {
+                    Item it = FVanilla.item(FId.from(id));
+                    if (it != null) inputs.add(r.example(it));
+                }
+                if (!inputs.isEmpty()) recipe.items(morIn, inputs);
+                recipe.item(morTool, new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.STONE_PESTLE.get()));
+                Item outItem = FVanilla.item(FId.from(r.resultItem()));
+                if (outItem != null) recipe.item(morOut, new ItemStack(outItem, r.resultCount()));
+                recipe.text(Component.translatable("jei.fulgurum.mortar_grinding.strokes", r.strokes()), 42);
+                if (r.scaleByGrade()) recipe.text(Component.translatable("jei.fulgurum.mortar_grinding.graded"), 4);
+            });
+
         // Info pages in JEI
+        RecipeViews.info(
+            () -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.GLAZE_SLURRY.get()),
+                new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.SALT_GLAZED_BRICK.get())),
+            () -> List.of(Component.translatable("jei.fulgurum.info.glaze_slurry"))
+        );
+        RecipeViews.info(
+            () -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.ASSAYING_MONOCLE.get())),
+            () -> List.of(Component.translatable("jei.fulgurum.info.assaying_monocle"))
+        );
+        RecipeViews.info(
+            () -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.PORTAL_CRADLE_ITEM.get()),
+                new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.CRADLE_ANCHOR.get())),
+            () -> List.of(Component.translatable("jei.fulgurum.info.portal_cradles"))
+        );
+        RecipeViews.info(
+            () -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.VITRIFIED_AMPOULE.get()), new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.FUSED_GLASS_PHIAL.get()),
+                new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.VITRIFIED_GLASS.get())),
+            () -> List.of(Component.translatable("jei.fulgurum.info.vitrified_ampoules"))
+        );
+        RecipeViews.info(
+            () -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.CAIRN_CORRIDOR_LENS.get()), new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.CAIRN_FOCUS_RING.get()),
+                new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.LENS_FRAME.get())),
+            () -> List.of(Component.translatable("jei.fulgurum.info.cairn_lenses"))
+        );
+        RecipeViews.info(
+            () -> List.of(new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.SPIRE_CONDUIT.get()),
+                new ItemStack(com.oculifelis.fulgurum.content.FulgurumContent.BRASS_LINK_CAP.get())),
+            () -> List.of(Component.translatable("jei.fulgurum.info.spire_extenders"))
+        );
         RecipeViews.info(
             () -> List.of(new ItemStack(FulgurumBlocks.CATCHER_SPIRE.get()), new ItemStack(FulgurumItems.FULGURITE_ROD.get())),
             () -> List.of(Component.translatable("jei.fulgurum.info.capture"))
@@ -147,6 +203,17 @@ public final class FulgurumRecipeViews {
             () -> List.of(new ItemStack(FulgurumItems.REFRACTION_MONOCLE.get())),
             () -> List.of(Component.translatable("jei.fulgurum.info.monocle"))
         );
+        // Weeks 11 to 18: one info page per item, keyed by its id
+        for (String name : List.of("ward_gate_jamb", "arc_fork", "fieldbook_press", "specimen_slip", "specimen_case",
+            "lunar_crucible_tray", "salt_mill", "spice_rack", "breather_siphon", "core_locket", "conductive_tile", "signal_prism", "arc_compass", "shatter_salt", "crystal_striker_plate", "lightning_catcher", "basalt_pedestal", "assayers_kit", "triad_core")) {
+            RecipeViews.info(
+                () -> {
+                    Item item = FVanilla.item(FId.from(com.oculifelis.fulgurum.Fulgurum.id(name)));
+                    return item == null ? List.<ItemStack>of() : List.of(new ItemStack(item));
+                },
+                () -> List.of(Component.translatable("jei.fulgurum.info." + name))
+            );
+        }
     }
 
     private static String reactionSubtype(ItemStack stack) {

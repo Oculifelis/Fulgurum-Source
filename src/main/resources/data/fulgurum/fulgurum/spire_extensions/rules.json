@@ -1,0 +1,9 @@
+{
+  "max_conduit_height": 6,
+  "vertical_radius_per_conduit": 1.0,
+  "horizontal_link_max_distance": 24,
+  "span_catch_radius": 4.0,
+  "require_clear_sight": true,
+  "conduit_pure_grade_bonus": 0.02,
+  "conduit_pure_grade_bonus_cap": 0.10
+}

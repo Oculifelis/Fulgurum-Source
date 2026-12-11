@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=north,jars=0": {
+      "model": "fulgurum:block/spice_rack"
+    },
+    "facing=north,jars=1": {
+      "model": "fulgurum:block/spice_rack_1"
+    },
+    "facing=north,jars=2": {
+      "model": "fulgurum:block/spice_rack_2"
+    },
+    "facing=north,jars=3": {
+      "model": "fulgurum:block/spice_rack_3"
+    },
+    "facing=north,jars=4": {
+      "model": "fulgurum:block/spice_rack_4"
+    },
+    "facing=north,jars=5": {
+      "model": "fulgurum:block/spice_rack_5"
+    },
+    "facing=north,jars=6": {
+      "model": "fulgurum:block/spice_rack_6"
+    },
+    "facing=east,jars=0": {
+      "model": "fulgurum:block/spice_rack",
+      "y": 90
+    },
+    "facing=east,jars=1": {
+      "model": "fulgurum:block/spice_rack_1",
+      "y": 90
+    },
+    "facing=east,jars=2": {
+      "model": "fulgurum:block/spice_rack_2",
+      "y": 90
+    },
+    "facing=east,jars=3": {
+      "model": "fulgurum:block/spice_rack_3",
+      "y": 90
+    },
+    "facing=east,jars=4": {
+      "model": "fulgurum:block/spice_rack_4",
+      "y": 90
+    },
+    "facing=east,jars=5": {
+      "model": "fulgurum:block/spice_rack_5",
+      "y": 90
+    },
+    "facing=east,jars=6": {
+      "model": "fulgurum:block/spice_rack_6",
+      "y": 90
+    },
+    "facing=south,jars=0": {
+      "model": "fulgurum:block/spice_rack",
+      "y": 180
+    },
+    "facing=south,jars=1": {
+      "model": "fulgurum:block/spice_rack_1",
+      "y": 180
+    },
+    "facing=south,jars=2": {
+      "model": "fulgurum:block/spice_rack_2",
+      "y": 180
+    },
+    "facing=south,jars=3": {
+      "model": "fulgurum:block/spice_rack_3",
+      "y": 180
+    },
+    "facing=south,jars=4": {
+      "model": "fulgurum:block/spice_rack_4",
+      "y": 180
+    },
+    "facing=south,jars=5": {
+      "model": "fulgurum:block/spice_rack_5",
+      "y": 180
+    },
+    "facing=south,jars=6": {
+      "model": "fulgurum:block/spice_rack_6",
+      "y": 180
+    },
+    "facing=west,jars=0": {
+      "model": "fulgurum:block/spice_rack",
+      "y": 270
+    },
+    "facing=west,jars=1": {
+      "model": "fulgurum:block/spice_rack_1",
+      "y": 270
+    },
+    "facing=west,jars=2": {
+      "model": "fulgurum:block/spice_rack_2",
+      "y": 270
+    },
+    "facing=west,jars=3": {
+      "model": "fulgurum:block/spice_rack_3",
+      "y": 270
+    },
+    "facing=west,jars=4": {
+      "model": "fulgurum:block/spice_rack_4",
+      "y": 270
+    },
+    "facing=west,jars=5": {
+      "model": "fulgurum:block/spice_rack_5",
+      "y": 270
+    },
+    "facing=west,jars=6": {
+      "model": "fulgurum:block/spice_rack_6",
+      "y": 270
+    }
+  }
+}

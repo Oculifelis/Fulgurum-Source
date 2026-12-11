@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "B B",
+    " C "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:lens_frame",
+    "count": 2
+  }
+}

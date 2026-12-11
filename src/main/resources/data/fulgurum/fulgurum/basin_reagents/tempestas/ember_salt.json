@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tempestas"
+    }
+  ],
+  "items": [
+    "tempestas:ember_salt"
+  ],
+  "element": "#fundamentum:element/fire",
+  "charges": 2
+}

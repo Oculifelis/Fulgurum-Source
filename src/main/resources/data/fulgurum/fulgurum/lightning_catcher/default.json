@@ -1,0 +1,11 @@
+{
+  "min_conduit_segments": 2,
+  "divert_radius_blocks": 64,
+  "shard_cooldown_ticks": 600,
+  "allow_channeling_trident_shards": false,
+  "guaranteed_grade": "pure",
+  "possible_reactions": {
+    "fundamentum:electrocute": 60,
+    "fundamentum:overload": 40
+  }
+}

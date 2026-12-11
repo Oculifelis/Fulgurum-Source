@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "fulgurum:reaction_prism"
+    "fulgurum:reaction_prism",
+    "fulgurum:core_locket"
   ]
 }

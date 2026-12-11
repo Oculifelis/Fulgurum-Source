@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,slips=0": {
+      "model": "fulgurum:block/specimen_case"
+    },
+    "facing=north,slips=1": {
+      "model": "fulgurum:block/specimen_case_1"
+    },
+    "facing=north,slips=2": {
+      "model": "fulgurum:block/specimen_case_2"
+    },
+    "facing=north,slips=3": {
+      "model": "fulgurum:block/specimen_case_3"
+    },
+    "facing=north,slips=4": {
+      "model": "fulgurum:block/specimen_case_4"
+    },
+    "facing=east,slips=0": {
+      "model": "fulgurum:block/specimen_case",
+      "y": 90
+    },
+    "facing=east,slips=1": {
+      "model": "fulgurum:block/specimen_case_1",
+      "y": 90
+    },
+    "facing=east,slips=2": {
+      "model": "fulgurum:block/specimen_case_2",
+      "y": 90
+    },
+    "facing=east,slips=3": {
+      "model": "fulgurum:block/specimen_case_3",
+      "y": 90
+    },
+    "facing=east,slips=4": {
+      "model": "fulgurum:block/specimen_case_4",
+      "y": 90
+    },
+    "facing=south,slips=0": {
+      "model": "fulgurum:block/specimen_case",
+      "y": 180
+    },
+    "facing=south,slips=1": {
+      "model": "fulgurum:block/specimen_case_1",
+      "y": 180
+    },
+    "facing=south,slips=2": {
+      "model": "fulgurum:block/specimen_case_2",
+      "y": 180
+    },
+    "facing=south,slips=3": {
+      "model": "fulgurum:block/specimen_case_3",
+      "y": 180
+    },
+    "facing=south,slips=4": {
+      "model": "fulgurum:block/specimen_case_4",
+      "y": 180
+    },
+    "facing=west,slips=0": {
+      "model": "fulgurum:block/specimen_case",
+      "y": 270
+    },
+    "facing=west,slips=1": {
+      "model": "fulgurum:block/specimen_case_1",
+      "y": 270
+    },
+    "facing=west,slips=2": {
+      "model": "fulgurum:block/specimen_case_2",
+      "y": 270
+    },
+    "facing=west,slips=3": {
+      "model": "fulgurum:block/specimen_case_3",
+      "y": 270
+    },
+    "facing=west,slips=4": {
+      "model": "fulgurum:block/specimen_case_4",
+      "y": 270
+    }
+  }
+}

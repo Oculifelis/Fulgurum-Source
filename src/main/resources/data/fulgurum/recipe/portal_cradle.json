@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "O O",
+    "BVB",
+    "OBO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "B": "fulgurum:vitrified_basalt",
+    "V": "fulgurum:vitrified_glass"
+  },
+  "result": {
+    "id": "fulgurum:portal_cradle",
+    "count": 1
+  }
+}

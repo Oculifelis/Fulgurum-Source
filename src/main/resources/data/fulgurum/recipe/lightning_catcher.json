@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " L ",
+    "FCF",
+    "BVB"
+  ],
+  "key": {
+    "L": "minecraft:lightning_rod",
+    "F": "fulgurum:fulgurite_block",
+    "C": "minecraft:copper_block",
+    "B": "fulgurum:vitrified_basalt",
+    "V": "fulgurum:vitrified_glass"
+  },
+  "result": {
+    "id": "fulgurum:lightning_catcher",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "max_span_blocks": 3,
+  "gate_height_blocks": 3,
+  "base_strips_per_core": 120,
+  "grounded_duration_ticks": 40,
+  "end_core_strips_all_elements": true,
+  "nether_core_strips_matching_only": true,
+  "entity_debounce_ticks": 40
+}

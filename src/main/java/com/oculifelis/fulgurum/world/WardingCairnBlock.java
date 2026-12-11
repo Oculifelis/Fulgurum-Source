@@ -32,6 +32,14 @@ public class WardingCairnBlock extends BaseEntityBlock {
     }
 
     @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (level.isClientSide()) return null;
+        return createTickerHelper(type, com.oculifelis.fulgurum.registry.FulgurumBlockEntities.WARDING_CAIRN.get(),
+            WardingCairnBlockEntity::serverTick);
+    }
+
+    @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }

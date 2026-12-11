@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/lunar_crucible_tray"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/lunar_crucible_tray"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/lunar_crucible_tray"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/lunar_crucible_tray"
+    }
+  }
+}

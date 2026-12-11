@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "BVB",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "I": "minecraft:iron_ingot",
+    "B": "fulgurum:vitrified_basalt",
+    "V": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "fulgurum:fieldbook_press",
+    "count": 1
+  }
+}

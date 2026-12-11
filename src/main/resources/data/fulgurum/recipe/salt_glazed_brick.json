@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CS",
+    "SC"
+  ],
+  "key": {
+    "C": "fulgurum:calcined_saltstone",
+    "S": "fulgurum:glaze_slurry"
+  },
+  "result": {
+    "id": "fulgurum:salt_glazed_brick",
+    "count": 4
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CFC",
+    "BVB"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "F": "fulgurum:fulgurite_block",
+    "B": "fulgurum:vitrified_basalt",
+    "V": "fulgurum:vitrified_glass"
+  },
+  "result": {
+    "id": "fulgurum:crystal_striker_plate",
+    "count": 2
+  }
+}

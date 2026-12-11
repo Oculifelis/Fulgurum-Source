@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "perigee"
+    }
+  ],
+  "items": [
+    "perigee:full_brine",
+    "perigee:waning_brine",
+    "perigee:waxing_brine"
+  ],
+  "element": "#fundamentum:element/water",
+  "charges": 2,
+  "remainder": "perigee:moon_glass_bottle"
+}

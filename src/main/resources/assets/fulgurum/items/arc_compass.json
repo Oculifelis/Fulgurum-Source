@@ -1,0 +1,906 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "fulgurum:compass_mode",
+    "cases": [
+      {
+        "when": 1,
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:compass",
+          "target": "lodestone",
+          "scale": 16.0,
+          "entries": [
+            {
+              "threshold": 0.0,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_00",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 0.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_01",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 1.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_02",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 2.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_03",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 3.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_04",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 4.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_05",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 5.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_06",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 6.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_07",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 7.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_08",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 8.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_09",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 9.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_10",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 10.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_11",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 11.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_12",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 12.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_13",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 13.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_14",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 14.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_15",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 15.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_00",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 5299435
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "when": 2,
+        "model": {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:compass",
+          "target": "lodestone",
+          "scale": 16.0,
+          "entries": [
+            {
+              "threshold": 0.0,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_00",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 0.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_01",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 1.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_02",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 2.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_03",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 3.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_04",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 4.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_05",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 5.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_06",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 6.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_07",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 7.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_08",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 8.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_09",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 9.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_10",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 10.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_11",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 11.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_12",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 12.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_13",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 13.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_14",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 14.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_15",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            },
+            {
+              "threshold": 15.5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "fulgurum:item/arc_compass_00",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:constant",
+                    "value": 11827455
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:compass",
+      "target": "lodestone",
+      "scale": 16.0,
+      "entries": [
+        {
+          "threshold": 0.0,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_00",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 0.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_01",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 1.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_02",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 2.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_03",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 3.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_04",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 4.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_05",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 5.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_06",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 6.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_07",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 7.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_08",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 8.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_09",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 9.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_10",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 10.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_11",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 11.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_12",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 12.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_13",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 13.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_14",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 14.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_15",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 15.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "fulgurum:item/arc_compass_00",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:constant",
+                "value": 16756784
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

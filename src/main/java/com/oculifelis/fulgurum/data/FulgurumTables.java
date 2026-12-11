@@ -70,7 +70,68 @@ public final class FulgurumTables {
         .synced()
         .onLoad(table -> RecipeViews.refresh());
 
+    public static final DataTable<StrikeRule> STRIKES = DataTables.register(
+            Fulgurum.id("strikes"),
+            "fulgurum/strikes",
+            StrikeRule::fromJson
+        )
+        .merge(DataTable.Merge.DEEP)
+        .synced();
+
+    public static final DataTable<ResonanceRule> RESONANCES = DataTables.register(
+            Fulgurum.id("resonances"),
+            "fulgurum/resonances",
+            ResonanceRule::fromJson
+        )
+        .merge(DataTable.Merge.DEEP)
+        .synced();
+
+    public static final DataTable<ShardGrades> SHARD_GRADES = DataTables.register(
+            Fulgurum.id("shard_grades"),
+            "fulgurum/shard_grades",
+            ShardGrades::fromJson
+        )
+        .merge(DataTable.Merge.DEEP)
+        .synced()
+        .onLoad(table -> RecipeViews.refresh());
+
+    // Week 04: Basalt Mortar grinds
+    public static final DataTable<MortarRecipe> MORTAR_GRINDING = DataTables.register(
+            Fulgurum.id("mortar_grinding"),
+            "fulgurum/mortar_grinding",
+            MortarRecipe::fromJson
+        )
+        .merge(DataTable.Merge.DEEP)
+        .synced()
+        .onLoad(table -> RecipeViews.refresh());
+
     private FulgurumTables() {}
+
+    /** The first mortar grind whose ingredient matches {@code stack}. */
+    public static Optional<MortarRecipe> findMortarRecipe(ItemStack stack) {
+        if (stack.isEmpty()) return Optional.empty();
+        for (MortarRecipe r : MORTAR_GRINDING.entries().values()) {
+            if (r.matches(stack)) return Optional.of(r);
+        }
+        return Optional.empty();
+    }
+
+    /** Every resonance rule whose effect {@code target} carries. */
+    public static java.util.List<ResonanceRule> resonancesOn(net.minecraft.world.entity.LivingEntity target) {
+        java.util.List<ResonanceRule> out = new java.util.ArrayList<>();
+        for (ResonanceRule r : RESONANCES.entries().values()) {
+            if (r.affects(target)) out.add(r);
+        }
+        return out;
+    }
+
+    /** The first resonance rule that counts {@code stack} as a bell. */
+    public static Optional<ResonanceRule> resonanceBell(ItemStack stack) {
+        for (ResonanceRule r : RESONANCES.entries().values()) {
+            if (r.isBell(stack)) return Optional.of(r);
+        }
+        return Optional.empty();
+    }
 
     public static AmpouleEntry ampoule(Identifier id) {
         return id == null ? null : AMPOULES.get(id);

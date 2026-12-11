@@ -1,0 +1,7 @@
+{
+  "ingredient": "fulgurum:reaction_shard",
+  "result": {"id": "fulgurum:reaction_salt", "count": 1},
+  "strokes_required": 4,
+  "scale_by_shard_grade": true,
+  "pestle_damage": 1
+}

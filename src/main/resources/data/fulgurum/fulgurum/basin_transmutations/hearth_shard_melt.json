@@ -1,0 +1,8 @@
+{
+  "reaction": "fundamentum:melt",
+  "input": [
+    "minecraft:charcoal"
+  ],
+  "output": "fulgurum:hearth_shard",
+  "count": 1
+}

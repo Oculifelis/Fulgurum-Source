@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "perigee:full_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:waxing_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:new_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:waning_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:perigee_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:psychedelic_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:enchanted_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:glimmer_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:harvest_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:cruenta_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:nox_plenae_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:nox_crescentis_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:nox_novae_brine",
+      "required": false
+    },
+    {
+      "id": "perigee:nox_decrescentis_brine",
+      "required": false
+    }
+  ]
+}

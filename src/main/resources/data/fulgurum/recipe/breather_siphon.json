@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "CVC",
+    " B "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:copper_ingot",
+    "V": "fulgurum:vitrified_glass",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:breather_siphon",
+    "count": 1
+  }
+}

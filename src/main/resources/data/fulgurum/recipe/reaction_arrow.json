@@ -1,0 +1,12 @@
+{
+  "type": "fulgurum:shapeless_keep_reaction",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:arrow",
+    "fulgurum:reaction_salt"
+  ],
+  "result": {
+    "id": "fulgurum:reaction_arrow",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CLC",
+    "VPV",
+    "BBB"
+  ],
+  "key": {
+    "C": "fulgurum:basalt_clasp",
+    "L": "fulgurum:lightning_catcher",
+    "V": "fulgurum:cairn_focus_ring",
+    "P": "fulgurum:reaction_prism",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:triad_core",
+    "count": 1
+  }
+}

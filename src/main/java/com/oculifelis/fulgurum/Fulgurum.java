@@ -30,13 +30,20 @@ public final class Fulgurum {
         FulgurumBlocks.register(modBus);
         FulgurumItems.register(modBus);
         FulgurumBlockEntities.register(modBus);
+        com.oculifelis.fulgurum.registry.FulgurumAdditions.register(modBus);
         com.oculifelis.fulgurum.registry.FulgurumEntities.register(modBus);
         FulgurumRecipes.register(modBus);
+        modBus.addListener(com.oculifelis.fulgurum.content.VitrifiedAmpoules::setup);
+        modBus.addListener(com.oculifelis.fulgurum.content.ShatterSalts::setup);
 
         ChunkBlockIndex.init();
         BlockInteractionHandler.init();
         ReactionCaptureHandler.init();
+        com.oculifelis.fulgurum.content.AssayersKits.init();
+        com.oculifelis.fulgurum.content.TriadCores.init();
         PrismAndBandHandler.init();
+        com.oculifelis.fulgurum.mechanic.StrikeHandler.init();
+        com.oculifelis.fulgurum.mechanic.ReactionArrowHandler.init();
         SeasonedFoodHandler.init();
         AssayingHandler.init();
         com.oculifelis.fulgurum.mechanic.MonocleHandler.init();

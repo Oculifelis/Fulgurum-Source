@@ -1,0 +1,8 @@
+{
+  "item": "fulgurum:cairn_corridor_lens",
+  "shape": "corridor",
+  "radius_multiplier": 1.0,
+  "corridor_length_multiplier": 2.25,
+  "corridor_half_width": 1.5,
+  "potency_bonus": 0
+}

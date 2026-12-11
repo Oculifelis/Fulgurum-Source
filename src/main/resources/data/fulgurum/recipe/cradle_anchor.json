@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "OBO",
+    "BBB"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "O": "minecraft:obsidian",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:cradle_anchor",
+    "count": 1
+  }
+}

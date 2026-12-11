@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "B": "fulgurum:calcined_saltstone"
+  },
+  "result": {
+    "id": "fulgurum:grade_tray",
+    "count": 1
+  }
+}

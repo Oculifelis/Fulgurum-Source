@@ -25,9 +25,11 @@ public record ReactionEntry(
         double damageMultiplier,
         String primeAura,
         List<String> targetCreatures,
-        boolean extinguishAllies
+        boolean extinguishAllies,
+        int linkRange,
+        int relayRadius
     ) {
-        public static final CairnRule DEFAULT = new CairnRule(8, 1.15, "", List.of(), false);
+        public static final CairnRule DEFAULT = new CairnRule(8, 1.15, "", List.of(), false, 12, 6);
 
         public static CairnRule fromJson(JsonObject obj) {
             if (obj == null) return DEFAULT;
@@ -36,7 +38,9 @@ public record ReactionEntry(
             String prime = getString(obj, "prime_aura", "");
             List<String> creatures = getStringList(obj, "target_creatures");
             boolean extinguish = getBoolean(obj, "extinguish_allies", false);
-            return new CairnRule(Math.max(1, Math.min(32, radius)), dmg, prime, creatures, extinguish);
+            int link = Math.max(0, Math.min(24, getInt(obj, "link_range", 12)));
+            int relay = Math.max(0, Math.min(16, getInt(obj, "relay_radius", 6)));
+            return new CairnRule(Math.max(1, Math.min(32, radius)), dmg, prime, creatures, extinguish, link, relay);
         }
     }
 

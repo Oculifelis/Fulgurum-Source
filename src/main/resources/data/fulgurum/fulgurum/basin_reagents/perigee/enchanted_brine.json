@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "perigee"
+    }
+  ],
+  "items": [
+    "perigee:enchanted_brine"
+  ],
+  "element": "#fundamentum:element/arcane",
+  "charges": 3,
+  "remainder": "perigee:moon_glass_bottle"
+}

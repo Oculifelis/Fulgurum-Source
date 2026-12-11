@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/brass_link_cap"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/brass_link_cap"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/brass_link_cap"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/brass_link_cap"
+    }
+  }
+}

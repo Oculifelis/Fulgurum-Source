@@ -1,0 +1,7 @@
+{
+  "shard_scan_radius": 32.0,
+  "aura_entity_scan_radius": 64.0,
+  "spire_scan_radius": 64.0,
+  "scan_interval_ticks": 10,
+  "exclude_players_in_aura_mode": true
+}

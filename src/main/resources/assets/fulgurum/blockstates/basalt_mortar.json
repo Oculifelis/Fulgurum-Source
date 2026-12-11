@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/basalt_mortar"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/basalt_mortar"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/basalt_mortar"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/basalt_mortar"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fulgurum:grade_tray",
+    "fulgurum:fieldbook_press",
+    "fulgurum:specimen_case",
+    "fulgurum:spice_rack"
+  ]
+}

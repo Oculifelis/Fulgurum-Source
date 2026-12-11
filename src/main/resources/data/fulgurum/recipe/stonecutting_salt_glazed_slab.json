@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "fulgurum:salt_glazed_brick",
+  "result": {
+    "id": "fulgurum:salt_glazed_slab",
+    "count": 2
+  }
+}

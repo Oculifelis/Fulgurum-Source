@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    "N N",
+    " B "
+  ],
+  "key": {
+    "N": "minecraft:iron_chain",
+    "B": "fulgurum:basalt_clasp"
+  },
+  "result": {
+    "id": "fulgurum:core_locket",
+    "count": 1
+  }
+}

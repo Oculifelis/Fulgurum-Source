@@ -28,7 +28,8 @@
       "facts": [
         "A Catcher Spire collects Reaction Shards within 12 blocks whenever an elemental reaction fires.",
         "A held Fulgurite Rod captures shards directly into inventory when no spire is nearby.",
-        "Hoppers extract stored shards from a Catcher Spire."
+        "Hoppers extract stored shards from a Catcher Spire.",
+        "A mob marked with Campanile's Discord gives an extra shard. Sneak and use a tuned handbell on a stocked spire to give nearby mobs the stored shard's element."
       ],
       "flavour": "Reactions leave crystal residue when given a grounded collector."
     },
@@ -266,6 +267,462 @@
         "A Refraction Monocle worn in the head slot shows Jade assays without holding the Assaying Glass."
       ],
       "flavour": "Crystals answer both sky and stone."
+    },
+    {
+      "id": "fulgurum:grading",
+      "category": "basics",
+      "title": "Shard Grades",
+      "subtitle": "Clouded, Flawed and Pure",
+      "icon": "fulgurum:crystal_loupe",
+      "order": 7,
+      "facts": [
+        "Every caught Reaction Shard has a grade: Clouded, Flawed or Pure. Shards caught during a thunderstorm are more often Pure.",
+        "A Pure shard gives a Warding Cairn a larger radius and keeps three Reaction Salt when crafted. A Clouded shard keeps one.",
+        "The Crystal Loupe grades shards held in the other hand and reads the grade of a Warding Cairn, Catcher Spire or Grade Tray.",
+        "A Grade Tray holds six shards. A comparator reads 1 for each Clouded shard, 2 for each Flawed and 3 for each Pure."
+      ],
+      "flavour": "Clear glass makes a steady ward."
+    },
+    {
+      "id": "fulgurum:grounding",
+      "category": "basics",
+      "title": "Ground Stakes",
+      "subtitle": "Copper stakes and Insulated Wire",
+      "icon": "fulgurum:ground_stake",
+      "order": 8,
+      "facts": [
+        "A Copper Ground Stake puts out fire left by reactions within 6 blocks of it.",
+        "Players near a stake are not hurt by reactions they or other players set off. Mobs still take full damage.",
+        "Use Insulated Wire on a stake, then on a Reaction Basin up to 12 blocks away. Each grounded reaction adds 15% toward a bonus shard in the basin.",
+        "Stakes can pass the charge on to other stakes, three wire spans at most. A stake holds three wires and drops them when broken."
+      ],
+      "flavour": "Copper drinks the storm."
+    },
+    {
+      "id": "fulgurum:warming",
+      "category": "basics",
+      "title": "Warming Cairns",
+      "subtitle": "Hearth Shards and Ember Saltstone",
+      "icon": "fulgurum:warming_cairn",
+      "order": 9,
+      "facts": [
+        "Hold charcoal in a Reaction Basin and set off a Melt, Overload or Vaporize reaction to form a Hearth Shard.",
+        "A Melt reaction near a Catcher Spire has a one in four chance to drop a Hearth Shard.",
+        "A Warming Cairn burns one Hearth Shard for 15 minutes. Clouded shards burn for about 11 minutes and pure shards for about 22.",
+        "A lit cairn melts snow and ice within 10 blocks and stops players and passive mobs from freezing. Packed and blue ice stay.",
+        "Ember Saltstone turns any ice touching it back into water."
+      ],
+      "flavour": "A stone that remembers summer."
+    },
+    {
+      "id": "fulgurum:mortar",
+      "category": "basics",
+      "title": "Mortar and Pestle",
+      "subtitle": "Grinding shards into salt",
+      "icon": "fulgurum:basalt_mortar",
+      "order": 10,
+      "facts": [
+        "Put Reaction Shards in a Basalt Mortar and use a Stone Pestle on it. Four strokes grind one shard.",
+        "A pure shard gives three Reaction Salt, a flawed shard two and a clouded shard one. The salt keeps the shard's reaction.",
+        "Sneak with a pestle to seat it in the mortar. Each redstone pulse then makes one stroke, at most once a second.",
+        "Hoppers fill the mortar from the top and sides and take salt out from the bottom.",
+        "Salt of a different reaction in the mortar stops the grind until it is taken out."
+      ],
+      "flavour": "Patience turns a stone into a seasoning."
+    },
+    {
+      "id": "fulgurum:spire_extenders",
+      "category": "basics",
+      "title": "Spire Extenders",
+      "subtitle": "Taller spires and linked spans",
+      "icon": "fulgurum:brass_link_cap",
+      "order": 11,
+      "facts": [
+        "Spire Conduits stack straight above or below a Catcher Spire, up to six in all. Each one stretches the catch zone one block further up or down.",
+        "Each conduit raises the chance of a pure shard by 2 percent, up to 10 percent in all.",
+        "A Brass Link Cap sits on top of a spire or conduit. When placed it links to the nearest free cap in a straight line, up to 24 blocks away and at the same height.",
+        "A reaction within 4 blocks of the line between two linked caps is caught by the spire under the nearer cap, and a spark runs along the line.",
+        "Any solid block on the line stops the span from catching. Breaking a cap frees its partner to link again."
+      ],
+      "flavour": "Two towers, one net."
+    },
+    {
+      "id": "fulgurum:cairn_lenses",
+      "category": "basics",
+      "title": "Cairn Lenses",
+      "subtitle": "Reshaping a cairn's field",
+      "icon": "fulgurum:cairn_corridor_lens",
+      "order": 12,
+      "facts": [
+        "A Warding Cairn holds one lens. Right-click the cairn with a lens to mount it, or with another lens to swap them.",
+        "A Cairn Corridor Lens sits on the clicked face. The field turns into a corridor 3 blocks wide and 3 tall that runs out of that face, 2.25 times as long as the radius and at most 32 blocks.",
+        "A Cairn Focus Ring sits on top. The field shrinks to half its radius, and the cairn's damage bonus inside it grows by half again.",
+        "A corridor counts any mob whose body touches it, so tall mobs in a hallway are always caught.",
+        "Sneak and right-click the cairn with an empty hand to take the lens off. Breaking the cairn drops the lens."
+      ],
+      "flavour": "Point the ward where it is needed."
+    },
+    {
+      "id": "fulgurum:vitrified_ampoules",
+      "category": "basics",
+      "title": "Vitrified Ampoules",
+      "subtitle": "Priming without harm",
+      "icon": "fulgurum:vitrified_ampoule",
+      "order": 13,
+      "facts": [
+        "Smelt Calcined Saltstone into Vitrified Glass, then craft three glass in a V shape into four Fused Glass Phials.",
+        "A phial and two matching Reaction Salts make a Vitrified Ampoule that carries that reaction.",
+        "When the ampoule breaks, mobs within 2.5 blocks take the first element of the reaction as an aura for 5 seconds. The splash does no damage.",
+        "A mob that already holds an aura the element reacts with takes a light hit instead, so the reaction fires and a nearby Catcher Spire can capture it.",
+        "Allies are never splashed. Other players are skipped while PvP is off.",
+        "Dispensers throw Vitrified Ampoules. Throwing one by hand has a short cooldown."
+      ],
+      "flavour": "Set the stage, then strike."
+    },
+    {
+      "id": "fulgurum:portal_cradles",
+      "category": "basics",
+      "title": "Portal Cradles",
+      "subtitle": "Tempering in bulk",
+      "icon": "fulgurum:portal_cradle",
+      "order": 14,
+      "facts": [
+        "A Portal Cradle holds up to four Reaction Shards. Click it with a shard to add one, or with an empty hand to take the last item back.",
+        "Throw a filled cradle into a Nether or End portal. Every shard inside is now a Tempered Core. The cradle is pushed back out on the same side.",
+        "Shard grades carry over to the cores. A second trip changes nothing.",
+        "A cradle placed next to a portal tempers its shards on a redstone pulse.",
+        "Sneak with an empty hand to pick a placed cradle up with its contents. Breaking it keeps the contents too.",
+        "A Cradle Anchor pulls in a dropped cradle within six blocks. Hoppers take the cores out, and a comparator reads how many are left.",
+        "Cradles are fireproof and last 30 minutes on the ground. Mobs that pick one up drop it at once."
+      ],
+      "flavour": "One trip, four cores."
+    },
+    {
+      "id": "fulgurum:assaying_monocle",
+      "category": "basics",
+      "title": "Assaying Monocle",
+      "subtitle": "Assaying hands free",
+      "icon": "fulgurum:assaying_monocle",
+      "order": 15,
+      "facts": [
+        "An Assaying Monocle is an Assaying Glass, a Spectacle Strap and Vitrified Glass. It goes in the Curios head slot.",
+        "Looking at a creature within 16 blocks shows a coloured square beside the crosshair for each active aura.",
+        "Up arrows mark elements the creature resists or ignores. Down arrows mark its weaknesses.",
+        "Invisible creatures and creatures behind walls show nothing.",
+        "With Jade installed, the monocle shows the same readout as holding an Assaying Glass.",
+        "Packs can change the range and what is shown in the monocle_display rule."
+      ],
+      "flavour": "Both hands free, one eye on the salts."
+    },
+    {
+      "id": "fulgurum:salt_glaze",
+      "category": "basics",
+      "title": "Salt Glaze",
+      "subtitle": "Walls that stop cairn fields",
+      "icon": "fulgurum:salt_glazed_brick",
+      "order": 16,
+      "facts": [
+        "Glaze Slurry is two clay balls, Calcined Saltstone and quartz. It glazes placed Calcined Saltstone or Vitrified Basalt in place.",
+        "Salt-Glazed Bricks, Slabs and Walls stop Warding Cairn fields. Nothing behind glazed masonry feels the cairn's rule.",
+        "A Corridor Lens beam ends at the first glazed block in its path.",
+        "Packs can add blockers to the ward_blockers block tag and change the checks in the ward_blocking rule.",
+        "The glaze_coating rule lists which placed blocks slurry can glaze."
+      ],
+      "flavour": "Two cairns, two rooms, one quiet wall."
+    },
+    {
+      "id": "fulgurum:ward_gates",
+      "category": "basics",
+      "title": "Ward Gates",
+      "subtitle": "Doorways that strip elemental auras",
+      "icon": "fulgurum:ward_gate_jamb",
+      "order": 17,
+      "facts": [
+        "Two Ward Gate Jambs 1 to 3 blocks apart on the same level link into a gate.",
+        "A Tempered Core set in a jamb strips auras off hostile creatures in the doorway. Each one stripped uses a charge.",
+        "A Nether core strips the elements of its own reaction. An End core strips every element.",
+        "A stripped creature stays Grounded for two seconds and cannot take a new aura.",
+        "Players pass untouched unless they sneak through holding an Assaying Glass.",
+        "The ward_gates rule sets the span, the height, the charges per core and the Grounded time."
+      ],
+      "flavour": "Leave the storm at the door."
+    },
+    {
+      "id": "fulgurum:fulgurite_tuning",
+      "category": "basics",
+      "title": "Fulgurite Tuning",
+      "subtitle": "Rods that favour one element",
+      "icon": "fulgurum:arc_fork",
+      "order": 18,
+      "facts": [
+        "The Arc Fork takes one element from a reaction item in the other hand, a Warding Cairn or a Reaction Basin.",
+        "Using the fork again with the same reaction steps to that reaction's next element.",
+        "A Fulgurite Rod tuned by the fork has better odds of Pure shards from reactions of its element.",
+        "Each matching catch uses one of the rod's 50 charges. Other catches work as before.",
+        "With Campanile installed, a bell tuned to an element gives Bell Resonance, and matching catches put Discord on hostile mobs nearby.",
+        "The rod_tuning rule sets the charges, the Pure bonus and the Discord radius, time and cooldown."
+      ],
+      "flavour": "One note, struck true."
+    },
+    {
+      "id": "fulgurum:fieldbook_press",
+      "category": "basics",
+      "title": "Fieldbook Press",
+      "subtitle": "Sharing reaction notes",
+      "icon": "fulgurum:fieldbook_press",
+      "order": 19,
+      "facts": [
+        "A Reaction Fieldbook seated in the Fieldbook Press brings every reaction its owner has recorded.",
+        "Ink sacs and glow ink sacs fill the ink well. Each sac gives 8 prints, and the well holds 16.",
+        "Paper used on the press comes off as a Specimen Slip with up to 4 reactions. An empty hand turns the page.",
+        "Using a Specimen Slip with a Reaction Fieldbook in the inventory records the reactions on it that are missing.",
+        "The Specimen Case shows four slips on a wall and records all of them in one use.",
+        "With Perigee installed, New Moon Ink gives twice as many prints.",
+        "The fieldbook_press rule sets the reactions per slip, prints per sac, slip use and the optional experience reward."
+      ],
+      "flavour": "Notes copied fair, for those who come after."
+    },
+    {
+      "id": "fulgurum:lunar_crucible_tray",
+      "category": "basics",
+      "title": "Lunar Crucible Tray",
+      "subtitle": "Moon-tempered shards",
+      "icon": "fulgurum:lunar_crucible_tray",
+      "order": 20,
+      "facts": [
+        "A Reaction Shard or Tempered Core placed in the Lunar Crucible Tray steeps into a Phase-Tuned Shard and keeps its reaction and grade.",
+        "Water and an amethyst shard make Night Dew. It steeps for 600 ticks, only at night under an open sky, and adds 2 blocks of cairn radius at night.",
+        "With Perigee installed, any phase brine steeps in 400 ticks, indoors or by day, and adds 4 blocks of cairn radius at night.",
+        "Full Tide Brine adds a quarter more night radius.",
+        "Perigee Brine adds half again as much night radius.",
+        "Waxing Tide Brine draws loose items and experience toward the cairn.",
+        "New Tide Brine hides the cairn's outline.",
+        "Waning Tide Brine keeps half its bonus by day.",
+        "The night bonus does nothing in the Nether or the End.",
+        "Steeping a shard again replaces its old phase.",
+        "The phase_steeping rule sets every radius bonus, steep time, the night window and each brine's trait."
+      ],
+      "flavour": "Still water remembers the moon it held."
+    },
+    {
+      "id": "fulgurum:salt_mill",
+      "category": "basics",
+      "title": "Salt Mill",
+      "subtitle": "The seasoning cellar",
+      "icon": "fulgurum:salt_mill",
+      "order": 21,
+      "facts": [
+        "The Salt Mill holds a stack of one kind of Reaction Salt.",
+        "Using cooked food on the mill seasons up to 8 meals at once.",
+        "Each salt ground covers 4 meals, and any leftover uses stay in the mill for the next meal.",
+        "Meals that are already seasoned are turned away.",
+        "Hoppers feed salt or food into the top or sides of the mill. Seasoned food comes out the bottom.",
+        "The Spice Rack keeps six jars of salt on a wall.",
+        "With a Salt Mill within 2 blocks, an empty hand on a jar swaps it with the salt in the mill.",
+        "With Perigee installed, the rack also stores Perigee moon salts.",
+        "The salt_mill rule sets meals per salt, meals per use, reseasoning and the rack's link radius."
+      ],
+      "flavour": "A pinch for the pot, a jar for the shelf."
+    },
+    {
+      "id": "fulgurum:breather_siphon",
+      "category": "basics",
+      "title": "Breather Siphon",
+      "subtitle": "Spark for the Hollow",
+      "icon": "fulgurum:breather_siphon",
+      "order": 22,
+      "facts": [
+        "The Breather Siphon sits on a Catcher Spire or on the top Spire Conduit above one.",
+        "With Lararium installed, each reaction the spire catches gives a Hollow Heart within 4 blocks 1 breath.",
+        "A Pure shard gives 2 breaths. The shard itself still goes into the spire.",
+        "A siphon feeds once every 5 seconds at most. Each heart takes one feed every 3 seconds, so a ring of spires feeds no faster.",
+        "Breaths never go past the heart's own limit.",
+        "With no Hollow Heart near, each catch stores a static charge, up to 4.",
+        "A comparator reads the charges. A redstone pulse clears them.",
+        "The breather_siphon rule sets breaths per catch, both cooldowns, the search radius and the charge limit."
+      ],
+      "flavour": "Every spark caught is a breath given."
+    },
+    {
+      "id": "fulgurum:core_locket",
+      "category": "basics",
+      "title": "Core Locket",
+      "subtitle": "Tempered talismans",
+      "icon": "fulgurum:core_locket",
+      "order": 23,
+      "facts": [
+        "The Core Locket is worn in the necklace slot and holds one Tempered Core.",
+        "Using the locket with a core in the other hand sets the core. Sneak-using it with an empty other hand takes the core back.",
+        "A core tempered in the Nether cuts hits of its own reaction's elements by 18 percent.",
+        "A core tempered in the End cuts every elemental hit by 10 percent.",
+        "Each cut hit spends one charge, at most once every 15 ticks.",
+        "A core starts with 120 charges, scaled by its grade. A core left part-used in a Ward Gate Jamb keeps its count.",
+        "A spent core shatters and the locket stays.",
+        "The core_locket rule sets both cuts, the cap, the charge count and the drain delay."
+      ],
+      "flavour": "A little storm, worn close."
+    },
+    {
+      "id": "fulgurum:conductive_tile",
+      "category": "basics",
+      "title": "Conductive Tiles",
+      "subtitle": "Calcined mortar",
+      "icon": "fulgurum:conductive_tile",
+      "order": 24,
+      "facts": [
+        "Conductive Tiles carry the spark of a reaction that happens over them.",
+        "A Catcher Spire that stands on the run or beside it stores reactions over any tile of the run.",
+        "A Ground Stake touching the run grounds overloads over the tiles and puts out the fire they start.",
+        "A run reaches up to 12 tiles and catches reactions up to 2.5 blocks above the floor.",
+        "Tiles do no harm to anything standing on them.",
+        "The conductive_tiles rule sets the run length, the catch height, the spark trail and an optional purity bonus. The conductive_endpoints block tag lists what a run can lead to."
+      ],
+      "flavour": "Lay the floor before the storm."
+    },
+    {
+      "id": "fulgurum:signal_prism",
+      "category": "basics",
+      "title": "Signal Prism",
+      "subtitle": "Reactions as Redstone",
+      "icon": "fulgurum:signal_prism",
+      "order": 25,
+      "facts": [
+        "The Signal Prism hears every reaction within 8 blocks of it.",
+        "In memory mode it keeps the last reaction heard. A comparator reads a number for that reaction, from 2 for Vaporize up to 12 for Soul Rend.",
+        "A Reaction Shard used on the prism sets a filter. Only that reaction then gives a full-strength pulse, for 2 seconds.",
+        "A blank Specimen Slip used on the prism is stamped with the last reaction it heard.",
+        "Sneak with an empty hand to clear the memory and the filter.",
+        "The reaction_signals rule sets the listen radius, the pulse length and the number for each reaction."
+      ],
+      "flavour": "Every reaction has its own note."
+    },
+    {
+      "id": "fulgurum:arc_compass",
+      "category": "basics",
+      "title": "Arc Compass",
+      "subtitle": "Three needles in one case",
+      "icon": "fulgurum:arc_compass",
+      "order": 26,
+      "facts": [
+        "Using the Arc Compass switches between its three modes. Sneak-using it shows how far away the target is.",
+        "Shard Sweep has an amber needle and points to the nearest dropped Reaction Shard or Portal Cradle within 32 blocks.",
+        "Aura Beacon has a cyan needle and points to the nearest boss within 64 blocks, or else the nearest mob carrying an element aura. Players are never tracked.",
+        "Storm Front has a violet needle and points to the nearest Catcher Spire within 64 blocks. In a thunderstorm with no spire near, it spins and crackles.",
+        "The compass looks for a new target twice a second while held, and only in loaded chunks.",
+        "The arc_compass rule sets each scan radius, the scan delay and whether players are skipped."
+      ],
+      "flavour": "It never points north. It points at trouble."
+    },
+    {
+      "id": "fulgurum:shatter_salt",
+      "category": "basics",
+      "title": "Shatter Salt",
+      "subtitle": "A trap that primes instead of harms",
+      "icon": "fulgurum:shatter_salt",
+      "order": 27,
+      "facts": [
+        "Two Reaction Salts of the same reaction, a flint and Calcined Saltstone make four strips of Shatter Salt.",
+        "A strip lies flat on a solid floor and has no collision. The first hostile mob to step on it breaks it.",
+        "That mob, and every hostile mob within a block of it, takes the reaction's lead element as an aura with no damage.",
+        "A mob that already holds an aura the element reacts with takes a small hit instead, so the reaction fires on the spot.",
+        "Players, villagers and tame pets walk over it safely. Flowing water dissolves it.",
+        "An empty hand sweeps a strip back up, and a dispenser lays one on the floor in front of it.",
+        "The shatter_salts rule sets the aura time, splash radius, trigger hit, damage and who sets it off."
+      ],
+      "flavour": "Lay a frost line, then a fire line. Let them walk."
+    },
+    {
+      "id": "fulgurum:crystal_striker_plate",
+      "category": "basics",
+      "title": "Crystal Striker Plate",
+      "subtitle": "Bells that speed up a basin",
+      "icon": "fulgurum:crystal_striker_plate",
+      "order": 28,
+      "facts": [
+        "Two copper ingots, a fulgurite, two Vitrified Basalt and Vitrified Glass make two plates.",
+        "Set a plate under a bell, up to two blocks below it, or right beside a bell or note block.",
+        "Each ring adds progress toward the bonus shard of the last reaction in up to two Reaction Basins beside the plate.",
+        "A Campanile bell adds twice the progress of a vanilla bell or a note block.",
+        "A basin that has never made a reaction takes nothing from the plate.",
+        "The plate rests five seconds after a ring and each basin rests four, so fast bell clocks gain nothing extra.",
+        "The chime_resonator rule sets the gains, rest times, basin count and bell distance."
+      ],
+      "flavour": "Ring once. The basin remembers what it made."
+    },
+    {
+      "id": "fulgurum:lightning_catcher",
+      "category": "basics",
+      "title": "Lightning Catcher",
+      "subtitle": "A tower that farms the storm",
+      "icon": "fulgurum:lightning_catcher",
+      "order": 29,
+      "facts": [
+        "A lightning rod, two fulgurite, a copper block, two Vitrified Basalt and Vitrified Glass make one catcher.",
+        "Set the catcher on two or more Spire Conduits stacked on a Catcher Spire, under open sky.",
+        "Natural lightning within 64 blocks strikes the catcher, with no fire and no harm to anything nearby.",
+        "Each bolt makes one Pure Reaction Shard, Electrocute or Overload.",
+        "The shard goes into a Grade Tray or hopper beside the catcher, or drops on top.",
+        "The catcher cools for 30 seconds after a shard and still catches bolts while it cools.",
+        "Channeling tridents keep their target and give no shard.",
+        "The lightning_catcher rule sets the tower height, reach, cool time, grade and reaction weights."
+      ],
+      "flavour": "The storm pays in glass."
+    },
+    {
+      "id": "fulgurum:basalt_pedestal",
+      "category": "basics",
+      "title": "Basalt Pedestal",
+      "subtitle": "A cool seat for a ward",
+      "icon": "fulgurum:basalt_pedestal",
+      "order": 30,
+      "facts": [
+        "Two copper ingots, three Vitrified Basalt, Vitrified Glass and three obsidian make one pedestal.",
+        "Set it straight under a Warming Cairn or either Ward Gate Jamb.",
+        "A dry pedestal halves fuel burn and charge use.",
+        "A water bucket fills the tank for a 55% cut, and Perigee brine gives 65%.",
+        "A working ward drinks 1 mB of coolant every 6 seconds from a 1000 mB tank.",
+        "Stacked pedestals do not add up.",
+        "The core_stabilizer rule sets every cut, the tank size and the drinking pace."
+      ],
+      "flavour": "Cold stone keeps a ward honest."
+    },
+    {
+      "id": "fulgurum:assayers_kit",
+      "category": "basics",
+      "title": "Assayer's Kit",
+      "subtitle": "Every tool in one case",
+      "icon": "fulgurum:assayers_kit",
+      "order": 31,
+      "facts": [
+        "A copper nugget and three Fused Glass Phials make three Specimen Tubes.",
+        "Four leather, a Basalt Clasp, three Specimen Tubes and a Vitrified Basalt make the kit.",
+        "The first three slots hold one instrument each, and the fieldbook counts as one.",
+        "The other six slots are tubes that each hold up to a stack of one kind of specimen.",
+        "A fieldbook seated in the kit still counts for discoveries. Sneak-using the kit opens it.",
+        "While collecting is on, caught and picked up shards fill a tube that already holds the same kind.",
+        "Right-clicking the kit in an inventory slot turns collecting on or off.",
+        "The assayers_kit rule sets the slot counts and switches collecting and seated discovery."
+      ],
+      "flavour": "A tidy case saves a long walk home."
+    },
+    {
+      "id": "fulgurum:triad_core",
+      "category": "wards",
+      "title": "Triad Core",
+      "subtitle": "Two rules on one cairn",
+      "icon": "fulgurum:triad_core",
+      "order": 32,
+      "facts": [
+        "Two Basalt Clasps, a Lightning Catcher, two Cairn Focus Rings, a Reaction Prism and three Vitrified Basalt make the core.",
+        "Stack a Basalt Pedestal, a socketed Warding Cairn and the Triad Core, in that order.",
+        "A shard or core in the Triad Core adds a second reaction rule that must differ from the cairn's.",
+        "Both rules gain 2 blocks of radius, up to 16.",
+        "A lens on the cairn puts the core to sleep.",
+        "Lararium guest filters spare players and tame animals. Perigee night filters rest the second rule by day.",
+        "Campanile bell filters let a nearby bell switch the second rule on and off.",
+        "The triad_core rule sets the radius bonus, the cap, the bell range and whether a pedestal is needed."
+      ],
+      "flavour": "Three stones, one song."
     }
   ]
 }

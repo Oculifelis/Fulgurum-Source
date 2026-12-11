@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fulgurum:block/triad_core"
+    },
+    "facing=east": {
+      "model": "fulgurum:block/triad_core"
+    },
+    "facing=south": {
+      "model": "fulgurum:block/triad_core"
+    },
+    "facing=west": {
+      "model": "fulgurum:block/triad_core"
+    }
+  }
+}

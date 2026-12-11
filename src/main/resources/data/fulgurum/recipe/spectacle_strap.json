@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "C C",
+    " L "
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "C": "minecraft:copper_nugget"
+  },
+  "result": {
+    "id": "fulgurum:spectacle_strap",
+    "count": 2
+  }
+}

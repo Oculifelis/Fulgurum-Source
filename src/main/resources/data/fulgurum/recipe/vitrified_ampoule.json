@@ -1,0 +1,13 @@
+{
+  "type": "fulgurum:shapeless_keep_reaction",
+  "category": "equipment",
+  "ingredients": [
+    "fulgurum:fused_glass_phial",
+    "fulgurum:reaction_salt",
+    "fulgurum:reaction_salt"
+  ],
+  "result": {
+    "id": "fulgurum:vitrified_ampoule",
+    "count": 1
+  }
+}

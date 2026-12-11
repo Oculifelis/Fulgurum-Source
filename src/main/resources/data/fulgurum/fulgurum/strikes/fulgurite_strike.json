@@ -1,0 +1,11 @@
+{
+  "ground": "fulgurum:strike_ground",
+  "replaceable": "fulgurum:strike_replaceable",
+  "vein_block": "fulgurum:fulgurite_block",
+  "min_depth": 3,
+  "max_depth": 5,
+  "spire_radius": 12,
+  "reaction": "fundamentum:electrocute",
+  "basin_radius": 6,
+  "basin_element": "#fundamentum:element/electric"
+}

@@ -53,8 +53,37 @@ public class ReactionCrystalItem extends Item {
         ReactionEntry entry = FulgurumTables.reaction(id);
         if (entry != null) {
             out.accept(Component.translatable("tooltip.fulgurum.reaction_source", id.toString()).withStyle(ChatFormatting.DARK_GRAY));
+            if (com.oculifelis.fulgurum.api.ShardGradeHelper.hasGrade(stack)) {
+                String g = com.oculifelis.fulgurum.api.ShardGradeHelper.getGrade(stack);
+                ChatFormatting col = switch (g) {
+                    case "pure" -> ChatFormatting.AQUA;
+                    case "clouded" -> ChatFormatting.GRAY;
+                    default -> ChatFormatting.WHITE;
+                };
+                out.accept(Component.translatable("tooltip.fulgurum.grade", Component.translatable("grade.fulgurum." + g)).withStyle(col));
+                if (stack.is(FulgurumItems.TEMPERED_CORE.get())) {
+                    out.accept(Component.translatable("tooltip.fulgurum.core_stability",
+                        com.oculifelis.fulgurum.api.ShardGradeHelper.coreStability(g)).withStyle(ChatFormatting.DARK_AQUA));
+                }
+            }
             if (Boolean.TRUE.equals(stack.get(FulgurumComponents.TEMPERED.get()))) {
                 out.accept(Component.translatable("tooltip.fulgurum.tempered").withStyle(ChatFormatting.GOLD));
+            }
+            net.minecraft.resources.Identifier in = stack.get(FulgurumComponents.CRADLE_TEMPERED_IN.get());
+            if (in != null && stack.is(FulgurumItems.TEMPERED_CORE.get())) {
+                String key = in.getPath().equals("the_end") ? "tooltip.fulgurum.tempered_end"
+                    : in.getPath().equals("the_nether") ? "tooltip.fulgurum.tempered_nether" : null;
+                if (key != null) out.accept(Component.translatable(key).withStyle(ChatFormatting.DARK_PURPLE));
+            }
+            Identifier phase = stack.get(FulgurumComponents.PHASE_TUNED.get());
+            if (phase != null) {
+                out.accept(Component.translatable("tooltip.fulgurum.phase_tuned",
+                    com.oculifelis.fulgurum.content.PhaseSteeping.phaseName(phase),
+                    com.oculifelis.fulgurum.content.PhaseSteeping.radiusBonus(phase, true)).withStyle(ChatFormatting.DARK_AQUA));
+            }
+            Integer charges = stack.get(FulgurumComponents.GATE_CHARGES.get());
+            if (charges != null) {
+                out.accept(Component.translatable("tooltip.fulgurum.gate_charges", charges).withStyle(ChatFormatting.GRAY));
             }
         }
     }

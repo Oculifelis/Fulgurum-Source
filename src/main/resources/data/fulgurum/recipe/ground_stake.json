@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    " C ",
+    " B "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "B": "fulgurum:vitrified_basalt"
+  },
+  "result": {
+    "id": "fulgurum:ground_stake",
+    "count": 2
+  }
+}

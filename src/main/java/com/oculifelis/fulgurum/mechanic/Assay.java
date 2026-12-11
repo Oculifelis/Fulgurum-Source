@@ -23,7 +23,8 @@ public final class Assay {
     public static boolean holdsGlass(Player player) {
         return player != null && (player.getMainHandItem().is(FulgurumItems.ASSAYING_GLASS.get())
             || player.getOffhandItem().is(FulgurumItems.ASSAYING_GLASS.get())
-            || wearsMonocle(player));
+            || wearsMonocle(player)
+            || com.oculifelis.fulgurum.content.AssayingMonocles.hasMonocleEquipped(player));
     }
 
     public static boolean wearsMonocle(LivingEntity entity) {

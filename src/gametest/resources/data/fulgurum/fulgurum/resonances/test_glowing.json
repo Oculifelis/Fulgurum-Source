@@ -1,0 +1,10 @@
+{
+  "effect": "minecraft:glowing",
+  "capture_chance_bonus": 0.5,
+  "bonus_shards": 1,
+  "bell_items": "minecraft:bell",
+  "required_component": "minecraft:custom_name",
+  "echo_radius": 6.0,
+  "echo_aura_seconds": 6,
+  "echo_cooldown_ticks": 60
+}

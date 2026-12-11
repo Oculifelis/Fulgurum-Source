@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fulgurum:portal_cradle",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "fulgurum:cradle_contents",
+                "fulgurum:cradle_tempered_in"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

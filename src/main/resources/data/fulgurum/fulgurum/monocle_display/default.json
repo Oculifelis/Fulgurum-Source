@@ -1,0 +1,8 @@
+{
+  "max_inspect_distance": 16.0,
+  "require_line_of_sight": true,
+  "show_aura_pips": true,
+  "show_affinity_chevrons": true,
+  "hide_on_invisible_targets": true,
+  "update_interval_ticks": 5
+}

@@ -1,0 +1,11 @@
+{
+  "max_reactions_per_slip": 4,
+  "ink_uses_per_sac": 8,
+  "consume_slip_on_study": false,
+  "grant_discovery_xp_from_slips": false,
+  "discovery_xp_per_reaction": 2,
+  "valid_inks_tag": "fulgurum:press_inks",
+  "double_inks": [
+    "perigee:new_moon_ink"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "max_tile_run_blocks": 12,
+  "vertical_capture_height": 2.5,
+  "spark_travel_visual_ticks": 8,
+  "valid_endpoints_tag": "fulgurum:conductive_endpoints",
+  "floor_capture_pure_bonus": 0.0
+}

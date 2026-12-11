@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "fulgurum:refraction_monocle"
+    "fulgurum:refraction_monocle",
+    "fulgurum:assaying_monocle"
   ]
 }

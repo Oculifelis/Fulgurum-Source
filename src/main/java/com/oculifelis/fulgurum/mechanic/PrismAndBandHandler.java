@@ -57,26 +57,21 @@ public final class PrismAndBandHandler {
 
         // Apply nearest matching Warding Cairn in loaded chunks
         BlockPos pos = target.blockPosition();
-        List<BlockPos> cairns = ChunkBlockIndex.CAIRNS.findWithin(level, pos, WardingCairnBlockEntity.MAX_QUERY_RADIUS);
-        for (BlockPos cairnPos : cairns) {
-            if (level.getBlockEntity(cairnPos) instanceof WardingCairnBlockEntity cairn
-                && reactionId.equals(cairn.reactionId())
-                && cairnPos.distSqr(pos) <= (double) cairn.effectiveRadius() * cairn.effectiveRadius()) {
-                ReactionEntry.CairnRule rule = entry.cairn();
-                boolean creatureMatch = rule.targetCreatures().isEmpty();
-                for (String ct : rule.targetCreatures()) {
-                    if (CreatureTypes.is(target, ct)) {
-                        creatureMatch = true;
-                        break;
-                    }
+        WardingCairnBlockEntity cairn = WardingCairnBlockEntity.findCovering(target, reactionId);
+        if (cairn != null && !cairn.exempts(target)) {
+            ReactionEntry.CairnRule rule = entry.cairn();
+            boolean creatureMatch = rule.targetCreatures().isEmpty();
+            for (String ct : rule.targetCreatures()) {
+                if (CreatureTypes.is(target, ct)) {
+                    creatureMatch = true;
+                    break;
                 }
-                if (creatureMatch) {
-                    amount = (float) (amount * cairn.effectiveDamageMultiplier());
-                }
-                if (rule.extinguishAllies() && target.isOnFire()) {
-                    target.clearFire();
-                }
-                break;
+            }
+            if (creatureMatch) {
+                amount = (float) (amount * cairn.effectiveDamageMultiplier(reactionId));
+            }
+            if (rule.extinguishAllies() && target.isOnFire()) {
+                target.clearFire();
             }
         }
 

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fulgurum:reaction_shard",
+    "fulgurum:reaction_salt",
+    "fulgurum:hearth_shard",
+    "fulgurum:vitrified_ampoule",
+    "fulgurum:shatter_salt",
+    "fulgurum:specimen_slip"
+  ]
+}

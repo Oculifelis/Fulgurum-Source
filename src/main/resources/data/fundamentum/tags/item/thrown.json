@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "fulgurum:elemental_ampoule",
-    "fulgurum:reaction_phial"
+    "fulgurum:reaction_phial",
+    "fulgurum:vitrified_ampoule"
   ]
 }

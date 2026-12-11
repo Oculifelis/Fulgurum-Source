@@ -155,7 +155,7 @@ public record BasinReagent(
     }
 
     /** Honours {@code neoforge:mod_loaded} entries of {@code neoforge:conditions}; other condition types are ignored. */
-    private static boolean modsLoaded(JsonObject obj) {
+    static boolean modsLoaded(JsonObject obj) {
         JsonElement conditions = obj.get("neoforge:conditions");
         if (conditions == null || !conditions.isJsonArray()) return true;
         for (JsonElement c : conditions.getAsJsonArray()) {
